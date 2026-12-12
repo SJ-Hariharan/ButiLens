@@ -1,0 +1,48 @@
+{
+  "totals": {
+    "trials": 96,
+    "marked": 94,
+    "retakes": 0,
+    "otherMarks": 2
+  },
+  "perCrop": {
+    "1925.677": {
+      "trials": 24,
+      "marked": 24,
+      "retakes": 0,
+      "otherMarks": 0
+    },
+    "1925.678": {
+      "trials": 24,
+      "marked": 24,
+      "retakes": 0,
+      "otherMarks": 0
+    },
+    "1925.685": {
+      "trials": 24,
+      "marked": 24,
+      "retakes": 0,
+      "otherMarks": 2
+    },
+    "1952.192": {
+      "trials": 24,
+      "marked": 22,
+      "retakes": 0,
+      "otherMarks": 0
+    }
+  },
+  "perLevel": {
+    "0.6": {
+      "trials": 48,
+      "marked": 47,
+      "retakes": 0,
+      "otherMarks": 1
+    },
+    "0.95": {
+      "trials": 48,
+      "marked": 47,
+      "retakes": 0,
+      "otherMarks": 1
+    }
+  }
+}

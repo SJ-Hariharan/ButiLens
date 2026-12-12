@@ -44,14 +44,25 @@ test('a one-direction stripe is not a field of impressions',()=>{
   assert.equal(inspect(p.getImageData(0,0,400,400)).ok,false)
 })
 
-test('archival photos allow alignment checks and abstention',async()=>{
+test('archival photos allow alignment checks on staggered rows',async()=>{
   for(const id of ['1925.677','1925.678','1952.192'] as const){
     const res=inspect(await archivalPhoto(id))
     assert.ok(res.ok)
     assert.equal(res.stagger,'rows')
     assert.ok(res.spots.length>20)
   }
-  assert.deepEqual(inspect(await archivalPhoto('1925.685')),{ok:false,reason:'uncertain'})
+})
+
+test('varying row spacing does not invent a band of absent impressions',async()=>{
+  const result=inspect(await archivalPhoto('1925.685'))
+  assert.ok(result.ok)
+  assert.equal(result.stagger,'rows')
+  assert.ok(result.spots.length>=15)
+  // Verify a fit against specific hand-located motif centres. No defect labels
+  // are available for this cloth. Avoid treating a lack of flags as ground truth.
+  for(const [x,y] of [[133,150],[311,261],[371,347]]){
+    assert.ok(result.spots.some(s=>Math.hypot(s.x*510/result.width-x,s.y*510/result.width-y)<20))
+  }
 })
 
 for(const seed of [40088,40118,40186])test('half-drop pitch ambiguity '+seed,()=>{

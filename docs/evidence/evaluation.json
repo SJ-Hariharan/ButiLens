@@ -60,8 +60,9 @@
   },
   "museum": {
     "1925.685": {
-      "ok": false,
-      "reason": "uncertain"
+      "tiles": 17,
+      "layout": "rows",
+      "flags": []
     },
     "1925.678": {
       "tiles": 31,

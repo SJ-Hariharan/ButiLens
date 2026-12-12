@@ -11,7 +11,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "android": "npm run build && bash scripts/apk.sh",
-    "evaluate": "node --import tsx lab/evaluate.ts"
+    "evaluate": "node --import tsx lab/evaluate.ts",
+    "transfer": "node --import tsx lab/transfer.ts"
   },
   "engines": {
     "node": ">=20"

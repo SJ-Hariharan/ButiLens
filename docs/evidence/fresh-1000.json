@@ -1,0 +1,83 @@
+{
+  "modelSha256": "b1bec1535ab24733714b476a8a4032c3f4877ff8de982b269da8c294325523b6",
+  "firstSeed": 519000,
+  "samples": 1000,
+  "overall": {
+    "photos": 1000,
+    "accepted": 993,
+    "defects": 1100,
+    "found": 1092,
+    "correctKind": 1089,
+    "falseFlags": 4,
+    "normalPhotos": 200,
+    "normalAlert": 0
+  },
+  "clean": {
+    "photos": 500,
+    "accepted": 500,
+    "defects": 550,
+    "found": 550,
+    "correctKind": 549,
+    "falseFlags": 0,
+    "normalPhotos": 100,
+    "normalAlert": 0
+  },
+  "degraded": {
+    "photos": 500,
+    "accepted": 493,
+    "defects": 550,
+    "found": 542,
+    "correctKind": 540,
+    "falseFlags": 4,
+    "normalPhotos": 100,
+    "normalAlert": 0
+  },
+  "byKind": {
+    "faint": {
+      "targets": 350,
+      "found": 348,
+      "correct": 345
+    },
+    "extra": {
+      "targets": 350,
+      "found": 347,
+      "correct": 347
+    },
+    "partial": {
+      "targets": 200,
+      "found": 199,
+      "correct": 199
+    },
+    "missing": {
+      "targets": 200,
+      "found": 198,
+      "correct": 198
+    }
+  },
+  "failures": {
+    "few": 5,
+    "pattern": 2
+  },
+  "museum": {
+    "1925.685": {
+      "tiles": 17,
+      "layout": "rows",
+      "flags": []
+    },
+    "1925.678": {
+      "tiles": 31,
+      "layout": "rows",
+      "flags": []
+    },
+    "1952.192": {
+      "tiles": 28,
+      "layout": "rows",
+      "flags": []
+    },
+    "1925.677": {
+      "tiles": 58,
+      "layout": "rows",
+      "flags": []
+    }
+  }
+}

@@ -1,0 +1,15 @@
+seed,result,targets,found,correct,falseFlags
+519023,few,1,0,0,0
+519068,few,2,0,0,0
+519102,few,2,0,0,0
+519168,analyzed,2,2,1,0
+519389,analyzed,1,1,0,0
+519420,pattern,0,0,0,0
+519431,few,1,0,0,0
+519468,analyzed,2,2,1,0
+519629,analyzed,1,1,1,1
+519644,few,0,0,0,0
+519693,analyzed,1,1,1,1
+519788,pattern,2,0,0,0
+519871,analyzed,1,1,1,1
+519879,analyzed,1,1,1,1

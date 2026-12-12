@@ -67,6 +67,32 @@ function phase(coords: Float32Array, data: Float32Array) {
   return result
 }
 
+// A tall flower can interleave with the next row. Summing a whole row
+// then places the seam through a petal. Measure the central stripe of
+// the print against the gaps on either side in a two-row neighbourhood.
+function centreStaggered(along:Float32Array,across:Float32Array,data:Float32Array,a:number,b:number) {
+  const n=32,inside=new Float64Array(n*2),wi=new Float64Array(n*2)
+  const edges=new Float64Array(n*2),we=new Float64Array(n*2)
+  for(let i=0;i<along.length;i++){
+    const x=along[i]-a,y=across[i]-b
+    const d=Math.abs(x-Math.round(x))
+    const p=2*(y/2-Math.floor(y/2+.5))
+    const j=clamp(Math.floor((p+1)*n),0,2*n-1)
+    if(d<.23){inside[j]+=data[i];wi[j]++}
+    if(d>.32){edges[j]+=data[i];we[j]++}
+  }
+  const contrast=Array.from(inside,(v,i)=>v/Math.max(1,wi[i])-edges[i]/Math.max(1,we[i]))
+  let best=-Infinity,offset=0,original=0
+  for(let k=-7;k<=7;k++){
+    let score=0
+    for(let j=n/2+k;j<n*1.5+k;j++)score+=contrast[j]
+    if(k===0)original=score
+    const value=score-.003*k*k
+    if(value>best){best=value;offset=k/n}
+  }
+  return best>original+.12 && original>1 ? offset : 0
+}
+
 function cellCenters(f: Field,{u,v,stagger}: Basis) {
   const det=u.x*v.y-u.y*v.x
   const xs=new Float32Array(f.data.length), ys=new Float32Array(f.data.length)
@@ -76,11 +102,17 @@ function cellCenters(f: Field,{u,v,stagger}: Basis) {
   }
   let dx=phase(xs,f.data), dy=phase(ys,f.data)
   if (stagger==='rows') {
+    const x0=xs.slice()
     for (let i=0;i<xs.length;i++) xs[i]-=.5*(Math.round(ys[i]-dy)&1)
     dx=phase(xs,f.data)
+    dy+=centreStaggered(x0,ys,f.data,dx,dy)
+    for (let i=0;i<xs.length;i++) xs[i]=x0[i]-.5*(Math.round(ys[i]-dy)&1)
   } else if (stagger==='columns') {
+    const y0=ys.slice()
     for (let i=0;i<ys.length;i++) ys[i]-=.5*(Math.round(xs[i]-dx)&1)
     dy=phase(ys,f.data)
+    dx+=centreStaggered(y0,xs,f.data,dy,dx)
+    for (let i=0;i<ys.length;i++) ys[i]=y0[i]-.5*(Math.round(xs[i]-dx)&1)
   }
   // Two coordinate systems can represent a half-drop lattice. A print
   // should lie *inside* its cell, not straddle two adjacent cells.
