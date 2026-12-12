@@ -1,0 +1,35 @@
+{
+  "name": "butilens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A pocket print check for hand block printers.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "dev": "node scripts/build.mjs --serve",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "android": "npm run build && bash scripts/apk.sh",
+    "evaluate": "tsx lab/evaluate.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@fontsource-variable/noto-sans-devanagari": "5.3.2",
+    "lucide-preact": "1.91.0",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.62.1",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

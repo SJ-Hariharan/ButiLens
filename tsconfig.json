@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "types": ["node"],
+    "lib": ["ES2022","DOM","DOM.Iterable"],
+    "skipLibCheck": true
+  },
+  "include": ["src", "lab", "tests", "playwright.config.ts"]
+}

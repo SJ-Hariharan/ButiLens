@@ -1,0 +1,17 @@
+.tools/
+.research/
+.work/
+.venv/
+.env*
+node_modules/
+dist/
+build/
+.gradle/
+local.properties
+*.keystore
+*.jks
+*.log
+__pycache__/
+.DS_Store
+test-results/
+playwright-report/
