@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <title>ButiLens | A print check for hand block printers</title>
+  <meta name="description" content="Catch a missed print while the cloth is on the table. Try a real on-device inspection, see the Android camera, and explore the evidence.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <meta property="og:title" content="ButiLens | A second look at every block print">
+  <meta property="og:description" content="One photograph supplies its own reference. Try the interactive swatch or watch the 60-second Android demonstration.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://butilens.futuresardine8.chatgpt.site/assets/cover.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/fraunces.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="pitch.css">
+  <script defer src="pitch.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the pitch</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#top" aria-label="ButiLens home"><img src="assets/rosette.svg" alt="">ButiLens</a>
+    <nav aria-label="Pitch sections">
+      <a href="#swatch">Try a swatch</a><a href="#film">How it works</a><a href="#evidence">Test results</a>
+      <a href="pitch.pdf" class="deck">Pitch PDF</a>
+      <a class="btn primary" href="demo/">Open demo</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="intro">
+      <span class="label">For hand block printers</span>
+      <h1>Catch a missed print <em>at the table.</em></h1>
+      <p>ButiLens uses your phone’s camera to compare each impression with its neighbours. Check a faint flower or a gap before you move the cloth.</p>
+      <div class="actions">
+        <a class="btn primary" href="demo/#indigo"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M2 12h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Try a print</a>
+        <a class="btn watch" href="#film"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1z"/></svg>Watch 60 seconds</a>
+      </div>
+      <p class="small">Android prototype in English and Hindi. Works offline.</p>
+    </div>
+    <figure><img src="assets/cover.webp" alt="An illustration of a carved wooden block on cotton with indigo leaves and vermilion flowers." fetchpriority="high" width="1536" height="1024"></figure>
+  </section>
+  <section class="wrap challenge pad" id="swatch">
+    <div class="sample">
+      <div class="field" id="field">
+        <img id="cloth" width="850" height="850" src="assets/indigo.webp" alt="Simulated square of cream cloth with five rows of indigo flowers." loading="lazy">
+        <div id="picks" role="group" aria-label="Select up to two impressions"></div>
+      </div>
+      <p class="small">Simulated indigo print <span id="counter">Choose up to two</span></p>
+    </div>
+    <div class="question">
+      <span class="label">A closer look</span>
+      <h2>Can you spot both changes?</h2>
+      <p>Small differences give hand printing its character. The printer has to decide which ones need attention. India’s <a href="https://nqr.gov.in/qualification/file/QF-Hand%20Block%20Printing%20Artisan.pdf#page=27">artisan training standard</a> includes checking for faded prints and smudges.</p>
+      <p id="instruction">Pick the two flowers you would check. Or run ButiLens straight away to see what it finds.</p>
+      <div class="actions">
+        <button class="btn primary" id="reveal" type="button" disabled>Check this print</button>
+        <button class="plain" id="reset" type="button" hidden>Start again</button>
+      </div>
+      <div id="result" role="status" aria-live="polite"></div>
+      <p class="small">This check runs on your device. The detector sees only the image pixels.</p>
+      <noscript>JavaScript is required to run the check. The Android film and pitch remain available below.</noscript>
+    </div>
+  </section>
+  <section id="film" class="film">
+    <div class="wrap pad">
+      <div class="film-heading">
+        <span class="label">The Android check</span>
+        <h2>The cloth supplies its own reference.</h2>
+      </div>
+      <div class="screening">
+        <div class="player">
+          <video controls playsinline preload="none" poster="assets/poster.webp" width="1920" height="1080" aria-label="One-minute silent Android walkthrough with written captions" aria-describedby="caption">
+            <source src="demo/film.mp4" type="video/mp4">
+            <a href="demo/film.mp4">Open the recording</a>
+          </video>
+          <p class="small" id="caption">Android 14 emulator with a simulated camera feed. <a href="demo/transcript.txt">Read the captions</a></p>
+        </div>
+        <div class="mechanism">
+          <h3>Frame one section</h3>
+          <p>Lay the cloth flat. Fit four to eight rows and columns of one spaced motif in the frame. Motion sensors guide the phone and can trigger the shutter when it’s steady.</p>
+          <h3>Compare the impressions</h3>
+          <p>The phone finds the spacing, aligns the repeats and builds a typical impression from that photo. A small neural network looks for missing, faint, incomplete or extra ink.</p>
+          <h3>Leave the decision to the printer</h3>
+          <p>Compare the ink map and mark a spot to recheck. The app saves reviews locally and can read out locations with an installed offline voice. It needs no internet permission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="evidence" class="wrap pad">
+    <span class="label">Evidence and limits</span>
+    <h2>What the tests show</h2>
+    <div class="measure">
+      <div>
+        <p class="stat">1,092 <span>of 1,100</span></p>
+        <p>inserted changes located across 1,000 new simulated images.</p>
+        <p class="small">The training and test images share a simulator. The test uses a different family of motifs. Workshop accuracy is still unknown.</p>
+      </div>
+      <div>
+        <table>
+          <caption>Controlled simulation</caption>
+          <thead><tr><th scope="col">Conditions</th><th scope="col">Located</th><th scope="col">Extra flags</th><th scope="col">Retakes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Standard</th><td>550 / 550</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Camera effects</th><td>542 / 550</td><td>4</td><td>7</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Each group had 500 images. The second added blur, perspective, uneven light and compression. The model assigned the correct category to 1,089 of the 1,100 changes. All eight misses were on frames it asked to retake.</p>
+        <details><summary>How did the phone run the check?</summary><p>The Android prototype uses the rear camera, gravity or accelerometer readings and a gyroscope where available. Auto capture waits for 0.75 seconds of steady, level readings. The app runs the model once per inspection so the camera preview can stay responsive.</p><p>The detector builds a median impression and measures 25 features for each repeat. Its neural network stores its weights in 8 bits and calculates with floating point numbers. The model file is 3.3 KiB. The next hardware tests will measure speed, battery use and heat across repeated scans.</p></details>
+        <details><summary>How did we count a match?</summary><p>A mark had to land within 36% of the smaller distance between neighbouring motifs. Each change could count once. The sample included 200 frames with no changes. Retakes stayed in the totals.</p></details>
+        <details><summary>What happened on museum textiles?</summary><p>We reduced contrast at 12 selected places on each of four museum photos, at two strengths. These 96 trials helped us improve row alignment. The detector went from finding 60 changes to 94, with two extra marks in the last run. It missed the same location twice on an open weave.</p><p>These were artificial changes on four photographs. A camera test in the workshop is still needed. See the originals at the Cleveland Museum of Art, <a href="https://www.clevelandart.org/art/1925.677">1925.677</a>, <a href="https://www.clevelandart.org/art/1925.678">1925.678</a>, <a href="https://www.clevelandart.org/art/1925.685">1925.685</a> and <a href="https://www.clevelandart.org/art/1952.192">1952.192</a>.</p></details>
+        <details><summary>Which errors can it miss?</summary><p>A mistake repeated everywhere can look typical. Subtle colour changes, cropped edges and folds can hide errors. Mixed designs and stripes can defeat the grid. The app asks for a retake when alignment is weak. Printers should inspect every section by eye.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="pilot">
+    <div class="wrap pad">
+      <div>
+        <span class="label">Proposed pilot</span>
+        <h2>Does it save time on the printing table?</h2>
+      </div>
+      <div>
+        <p>We plan to invite three workshops in <a href="https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/147">Sanganer, Rajasthan</a> to compare assisted and unaided checks on 100 panels. An experienced printer would inspect each panel independently without seeing either result.</p>
+        <p>Our target is a 20% shorter median inspection time with no increase in missed defects. We’ll also count unnecessary rechecks and ask whether shared batch records are worth ₹299 per workshop per month. The individual check would stay free.</p>
+        <div class="actions"><a class="btn primary" href="demo/">Open demo</a><a class="plain" href="pitch.pdf" data-pitch>View pitch PDF</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/rosette.svg" alt="">ButiLens</a>
+    <div><p>Idea round, Productivity track</p><p>Built with OpenAI Codex. Cover illustration by OpenAI ImageGen. <a href="assets/credits.txt">Credits and licences</a></p></div>
+  </div>
+</footer>
+</body>
+</html>
