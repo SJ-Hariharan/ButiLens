@@ -8,10 +8,10 @@
     "build": "node scripts/build.mjs",
     "check": "tsc --noEmit",
     "dev": "node scripts/build.mjs --serve",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "android": "npm run build && bash scripts/apk.sh",
-    "evaluate": "tsx lab/evaluate.ts"
+    "evaluate": "node --import tsx lab/evaluate.ts"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,5 @@
+seed,result,targets,found,correct,falseFlags
+91536,few,1,0,0,0
+91640,pattern,0,0,0,0
+91731,few,1,0,0,0
+91794,analyzed,0,0,0,1
