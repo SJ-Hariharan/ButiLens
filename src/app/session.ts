@@ -1,4 +1,4 @@
-import type {Scan,Inspection} from '../vision/inspect'
+import {inspect,type Scan,type Inspection} from '../vision/inspect'
 import type {Style} from '../swatch/motifs'
 
 export type Source='practice'|'archive'|'photo'|'camera'
@@ -34,24 +34,43 @@ export function styleName(style:Style,t:Translate) {
 }
 
 let processWorker: Worker|undefined
-/** This function deliberately accepts only a pixel buffer. */
-export function analyze(frame:ImageData):Promise<Inspection>{
-  return new Promise((resolve,reject)=>{
+let foregroundOnly=false
+/** Read a second buffer only if the first one was transferred to a blocked
+ * worker. The fallback receives the same pixels and no editor metadata. */
+export async function analyze(readPixels:()=>ImageData):Promise<Inspection>{
+  if(foregroundOnly)return inspect(readPixels())
+  const result=await new Promise<Inspection|null>((resolve,reject)=>{
+    let url:string|undefined
+    const revoke=()=>{if(url){URL.revokeObjectURL(url);url=undefined}}
     if(!processWorker){
-      const url=URL.createObjectURL(new Blob([__WORKER__],{type:'text/javascript'}))
-      try {processWorker=new Worker(url)}
-      finally {URL.revokeObjectURL(url)}
+      try {
+        url=URL.createObjectURL(new Blob([__WORKER__],{type:'text/javascript'}))
+        processWorker=new Worker(url)
+      } catch {revoke();resolve(null);return}
     }
     const worker=processWorker
-    const cancel=()=>{
-      worker.terminate();processWorker=undefined
-      reject(Error('Worker unavailable'))
+    const finish=()=>{
+      clearTimeout(timer);revoke()
+      worker.onerror=worker.onmessageerror=worker.onmessage=null
     }
-    const timer=setTimeout(cancel,16000)
-    worker.onerror=()=>{clearTimeout(timer);cancel()}
-    worker.onmessage=e=>{clearTimeout(timer);resolve(e.data)}
-    worker.postMessage({data:frame.data,width:frame.width,height:frame.height},[frame.data.buffer])
+    const stop=()=>{
+      finish()
+      worker.terminate();processWorker=undefined
+    }
+    // Never repeat an expensive timeout on the UI thread.
+    const timer=setTimeout(()=>{stop();reject(Error('Analysis timed out'))},16000)
+    worker.onerror=worker.onmessageerror=()=>{stop();resolve(null)}
+    worker.onmessage=e=>{finish();resolve(e.data)}
+    try{
+      const {data,width,height}=readPixels()
+      worker.postMessage({data,width,height},[data.buffer])
+    }catch{stop();resolve(null)}
   })
+  if(result)return result
+  // Some offline browsers refuse to start even a same-page blob worker.
+  foregroundOnly=true
+  await new Promise(r=>setTimeout(r,0))
+  return inspect(readPixels())
 }
 
 let connection:Promise<IDBDatabase>|undefined

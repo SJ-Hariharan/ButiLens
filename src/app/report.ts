@@ -1,5 +1,5 @@
 import { canvas,flags,loadImage,sourceName,type Entry,type Translate } from './session'
-import {categoryName} from './labels'
+import {areaName,categoryName} from './labels'
 export async function makeReport(entry:Entry,t:Translate,hindi:boolean) {
   await document.fonts.ready
   const image=await loadImage(entry.image)
@@ -36,9 +36,10 @@ export async function makeReport(entry:Entry,t:Translate,hindi:boolean) {
     const state=entry.decisions[idx], y=y0+72*i
     line(String(i+1).padStart(2,'0'),60,y,32,700,gray)
     const kind=scan.spots[idx].kind
-    line(kind==='usual'?t('Manually marked','हाथ से चुना'):categoryName(kind,t),155,y,32,600,navy,530)
+    line(kind==='usual'?t('Manually marked','हाथ से चुना'):categoryName(kind,t),146,y,32,600,navy,369)
+    line(areaName(scan,idx,t),540,y,29,500,gray,279)
     p.textAlign='right'
-    line(state==='keep'?t('Keep','स्वीकार'):state==='check'?t('Check again','फिर जाँचें'):t('Undecided','बाकी'),1140,y,32,650,state==='keep'?green:state==='check'?rust:gray,410)
+    line(state==='keep'?t('Keep','स्वीकार'):state==='check'?t('Check again','फिर जाँचें'):t('Undecided','बाकी'),1140,y,32,650,state==='keep'?green:state==='check'?rust:gray,294)
     p.textAlign='left'
     p.fillStyle='#d6d4c9';p.fillRect(60,y+22,1080,2)
   })

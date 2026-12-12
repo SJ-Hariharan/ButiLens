@@ -1,7 +1,7 @@
 import { useEffect,useRef,useState } from 'preact/hooks'
 import { ZoomIn, Bookmark, Check, CheckCheck, ChevronLeft, ChevronRight, Download, Grid2x2, Eye, Flag, Volume2, PencilLine, Plus, ScanLine, ShieldCheck, X, Clock3 } from 'lucide-preact'
 import {Bar,Sheet,useLanguage} from './common'
-import {categoryName} from './labels'
+import {areaName,categoryName} from './labels'
 import {download,flags,native,say,signal,sourceName,type Decision,type Entry} from './session'
 import {makeReport} from './report'
 
@@ -82,7 +82,11 @@ export function Result({entry,update,save,back,finish,saved,fromBook,toast}:Resu
     finally{setWorking(false)}
   }
   const read=()=>{
-    const text=[statusText(count,t),...ids.map(i=>categoryName(scan.spots[i].kind,t))].join('. ')
+    const text=[statusText(count,t),...ids.map((i,j)=>{
+      const kind=scan.spots[i].kind
+      const label=kind==='usual'?t('Manually marked','हाथ से चुना'):categoryName(kind,t)
+      return (j+1)+'. '+areaName(scan,i,t)+', '+label
+    })].join('. ')
     if(!say(text,hindi))toast(t('No offline voice available.','ऑफ़लाइन आवाज़ उपलब्ध नहीं है।'))
   }
   const commit=async()=>{
@@ -107,7 +111,7 @@ export function Result({entry,update,save,back,finish,saved,fromBook,toast}:Resu
           <div class="result-meta"><Clock3 size={14}/>{hint}</div>
           <button onClick={read} class="icon compact" aria-label={t('Read findings','नतीजा सुनें')}><Volume2 size={18}/></button>
         </div>
-        <h2>{title}</h2>
+        <h2 aria-live="polite">{title}</h2>
       </div>
       <div class="frame-area">
         <div class={'frame result-map'+(grid?' grid-on':'')+(hidden?' hidden-marks':'')}>
@@ -115,7 +119,8 @@ export function Result({entry,update,save,back,finish,saved,fromBook,toast}:Resu
           {scan.spots.map((s,i)=>{
             const n=ids.indexOf(i)
             return <button class={'target '+(n>=0?'flagged ':'')+(current===i?'selected ':'')+(decisions[i]||'')} style={spotStyle(i)}
-               onClick={()=>choose(i)} aria-label={t('Repeat ','बूटा ')+(i+1)+' · '+categoryName(s.kind,t)} aria-pressed={i===current}>
+               onClick={()=>choose(i)} aria-label={t('Repeat ','बूटा ')+(i+1)+' · '+categoryName(s.kind,t)}
+               aria-description={areaName(scan,i,t)} title={areaName(scan,i,t)} aria-pressed={i===current}>
               {n>=0&&<span>{decisions[i]==='keep'?<Check size={16}/>:n+1}</span>}
             </button>
           })}

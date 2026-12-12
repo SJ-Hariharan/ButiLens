@@ -1,4 +1,3 @@
-import {archiveSrc} from './session'
 import { render } from 'preact'
 import { useEffect,useRef,useState,useLayoutEffect } from 'preact/hooks'
 import { LoaderCircle } from 'lucide-preact'
@@ -6,7 +5,7 @@ import { Header,LanguageContext,Sheet,type Tab } from './common'
 import { Home,Guide,Logbook } from './home'
 import { CameraView,CropView,Practice,RetakeView } from './input'
 import { Result } from './result'
-import { analyze,book,decodeFile,native,shrink,signal,type Entry,type Summary,type Source } from './session'
+import { analyze,archiveSrc,book,decodeFile,native,shrink,signal,type Entry,type Summary,type Source } from './session'
 import { presets,type Marks } from '../swatch/cloth'
 import type { Style } from '../swatch/motifs'
 import type { Retake } from '../vision/extract'
@@ -15,13 +14,16 @@ type Route=Tab|'practice'|'capture'|'crop'|'result'|'retake'
 const mainTabs:Tab[]=['home','book','guide']
 const top=(r:Route):r is Tab=>(mainTabs as string[]).includes(r)
 const langKey='butilens-lang'
+// An explicit practice link opens the editor. It can never grant access to a
+// camera or photo, automatically start a scan or set the model's output.
+const sampleLink=!native&&location.hash==='#indigo'
 function App(){
   const [hindi,setHindi]=useState(()=>{try{return localStorage.getItem(langKey)==='hi'}catch{return false}})
   const t=(en:string,hi:string)=>hindi?hi:en
-  const [route,setRoute]=useState<Route>('home')
+  const [route,setRoute]=useState<Route>(sampleLink?'practice':'home')
   const [previous,setPrevious]=useState<Tab>('home')
-  const [photo,setPhoto]=useState(''), [source,setSource]=useState<Source>('photo')
-  const [pattern,setPattern]=useState<Style>('neel'),[marks,setMarks]=useState<Marks>({})
+  const [photo,setPhoto]=useState(''), [source,setSource]=useState<Source>(sampleLink?'practice':'photo')
+  const [pattern,setPattern]=useState<Style>('neel'),[marks,setMarks]=useState<Marks>(sampleLink?{...presets.neel}:{})
   const [entry,setEntry]=useState<Entry>()
   const [saved,setSaved]=useState(false), [changed,setChanged]=useState(false)
   const [fromBook,setFromBook]=useState(false)
@@ -80,8 +82,7 @@ function App(){
     signal()
     try{
       const section=shrink(c,920)
-      const frame=section.getContext('2d')!.getImageData(0,0,section.width,section.height)
-      const result=await analyze(frame)
+      const result=await analyze(()=>section.getContext('2d')!.getImageData(0,0,section.width,section.height))
       if(!result.ok){setReason(result.reason);setRoute('retake');return}
       const timestamp=Date.now()
       const entry:Entry={
@@ -143,6 +144,9 @@ function App(){
   browserBack.current=back
   useEffect(()=>{
     if(native)return
+    if(top(route)&&location.hash==='#indigo'){
+      try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{/* local files */}
+    }
     if(!top(route)&&!history.state?.buti) {
       try{history.pushState({buti:true},'')}catch{/* Embedders can disable history. */}
     }

@@ -131,3 +131,53 @@ test('all screens fit narrow widths in both languages',async({page})=>{
     }
   }
 })
+
+test('pitch shortcut opens an editable sample and spoken results include positions',async({page})=>{
+  await page.goto(url+'#indigo')
+  await page.reload()
+  await expect(button(page,'Inspect swatch')).toBeVisible()
+  await button(page,'Inspect swatch').click()
+  await expect(page.getByText('2 spots to check')).toBeVisible()
+  const received=await page.evaluate(()=>{
+    let spoken=''
+    class SampleUtterance {constructor(public text:string){}}
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{value:SampleUtterance})
+    Object.defineProperty(window,'speechSynthesis',{value:{
+      getVoices:()=>[{localService:false,lang:'en-IN'},{localService:true,lang:'en-GB'}],
+      cancel:()=>{},
+      speak:(u:SpeechSynthesisUtterance)=>{spoken=u.lang+' '+u.text}
+    }})
+    document.querySelector<HTMLButtonElement>('button[aria-label="Read findings"]')!.click()
+    return spoken
+  })
+  expect(received).toContain('en-GB')
+  expect(received).toMatch(/Top right, Incomplete print/)
+  expect(received).toMatch(/Bottom left, Faint ink/)
+  await button(page,'New scan').click()
+  await expect(page.getByText('Check a print',{exact:true})).toBeVisible()
+  expect(new URL(page.url()).hash).toBe('')
+})
+
+test('offline browser blocking a worker after transfer still inspects new pixels',async({page})=>{
+  await page.evaluate(()=>{
+    class BlockedWorker {
+      onerror:(()=>void)|null=null
+      postMessage(data:unknown,transfer:Transferable[]){
+        structuredClone(data,{transfer})
+        setTimeout(()=>this.onerror?.(),0)
+      }
+      terminate(){}
+    }
+    Object.defineProperty(window,'Worker',{value:BlockedWorker})
+  })
+  await button(page,/Indigo · Practice/).click()
+  await button(page,'Clear edits').click()
+  await button(page,'Row 3, column 3').click()
+  await button(page,'Inspect swatch').click()
+  await expect(page.getByText('1 spot to check')).toBeVisible()
+  await expect(button(page,'Repeat 13 · Missing print')).toHaveClass(/flagged/)
+  await button(page,'Go back').click()
+  await button(page,'Clear edits').click()
+  await button(page,'Inspect swatch').click()
+  await expect(page.getByText('No unusual spots')).toBeVisible()
+})

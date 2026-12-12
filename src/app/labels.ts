@@ -1,8 +1,18 @@
-import type {Category} from '../vision/inspect'
+import type {Category,Scan} from '../vision/inspect'
 import type {Retake} from '../vision/extract'
 import type {Translate} from './session'
 
 export function archivesLabel(t:Translate) {return t('Cleveland Museum of Art · 1925.678','क्लीवलैंड कला संग्रहालय · 1925.678')}
+/** Describe the photographed area, even when a partial row starts at the edge. */
+export function areaName(scan:Scan,index:number,t:Translate) {
+  const {x,y}=scan.spots[index]
+  const third=(fraction:number)=>Math.max(0,Math.min(2,Math.floor(fraction*3)))
+  const area=third(y/scan.height)*3+third(x/scan.width)
+  return t(
+    ['Top left','Top centre','Top right','Middle left','Centre','Middle right','Bottom left','Bottom centre','Bottom right'][area],
+    ['ऊपर बाएँ','ऊपर बीच में','ऊपर दाएँ','बीच में बाएँ','बीच में','बीच में दाएँ','नीचे बाएँ','नीचे बीच में','नीचे दाएँ'][area]
+  )
+}
 export function categoryName(k:Category,t:Translate) {
   return {
     usual:t('Similar print','समान छपाई'),
