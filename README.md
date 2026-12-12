@@ -54,7 +54,10 @@ npx playwright install chromium
 npm run test:e2e
 npm run rehearse
 npm run verify:evidence
+npm run bench
 ~~~
+
+The last command creates `dist/ButiLens-timing.html`, a private, portable browser test of the same `inspect` function. Copy the file to a phone with permission, open it locally and select Start 30 checks. It reports a separate first pass, a median, a nearest-rank 95th percentile and consistency against the three known samples. Export individual timings as CSV. These times exclude the camera, browser worker transport, storage and native UI. Keep official competition performance measurements separate.
 
 Use `BUTI_BROWSER` to point to an installed compatible Chromium executable if needed. The offline tests use the built HTML at two viewport sizes. Rehearsal tries 300 single-position edits by interacting with the UI. The evidence check runs the archival alignment, artificial attenuation and two simulation batches and compares the results to the files under `docs/evidence`. Allow several minutes. The simulation uses native canvas and JPEG libraries. Minor pixel differences are possible across architectures. Results for inspection are written to `.work`, outside the source tree tracked by Git.
 

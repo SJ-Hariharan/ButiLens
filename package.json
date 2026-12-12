@@ -15,6 +15,7 @@
     "transfer": "node --import tsx lab/transfer.ts",
     "challenge": "node --import tsx lab/challenge.ts",
     "rehearse": "node scripts/rehearse.mjs",
+    "bench": "node scripts/bench.mjs",
     "verify:evidence": "node scripts/verify-evidence.mjs",
     "pitch": "node --import tsx scripts/pitch.mjs"
   },

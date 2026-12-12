@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>ButiLens • Local timing test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ee;color:#18304f;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:870px;padding:28px 23px 36px;margin:auto}h1,h2{font:500 clamp(36px,6vw,56px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:14px 0}
+h2{font-size:27px}p,li{color:#405572}p{margin:8px 0 15px}li{margin:4px 0}
+small{font-weight:680;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:#96391e}
+section{margin:22px 0;padding:22px;background:#fffefa;border:1px solid #ddd7cb;border-radius:18px}
+.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.run{flex:1;min-width:min(100%,240px)}
+canvas{width:min(100%,194px);height:auto;border-radius:10px;display:block}
+progress{width:100%;height:16px;accent-color:#1b4960;margin:8px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}button{appearance:none;min-height:45px;background:#fffefa;border:1px solid #a5b4c5;border-radius:10px;font:600 15px system-ui;padding:10px 14px;color:#193557;cursor:pointer}
+button:disabled{opacity:.57;cursor:default}#start{background:#163353;color:#fff;border-color:#163353}
+:focus-visible{outline:3px solid #ae4021;outline-offset:3px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:21px 0 0}dl>div{border-radius:9px;background:#ecf1f5;min-width:0;padding:14px}
+dt{font-size:14px;color:#455674}dd{font:500 28px/1.2 Georgia,serif;margin:0;overflow-wrap:anywhere}#first{font-size:14px;margin:16px 0 0}
+summary{cursor:pointer;font-weight:650}ol{padding-left:24px}details{margin-top:15px}.note{font-size:14px}
+@media(max-width:625px){main{padding:17px}section{padding:16px}canvas{width:140px}.row{gap:14px}dl{grid-template-columns:1fr}dl>div{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 13px}dd{font-size:24px}}
+</style>
+</head>
+<body><main>
+<small>ButiLens &nbsp; / &nbsp; Private test tool</small>
+<h1>Time the detector</h1>
+<p>Run 30 local checks on this device, after one initial pass. This measures analysis of simulated pixels in the current browser. It excludes the camera, drawing the swatch, storage and the native Android interface.</p>
+<section>
+<div class="row"><canvas width="850" height="850" id="preview" aria-label="Current simulated swatch"></canvas>
+<div class="run"><b id="status" role="status">Ready for a local run</b><progress max="30" value="0" id="progress" aria-label="Timed checks"></progress>
+<div class="actions"><button id="start">Start 30 checks</button><button id="stop" disabled>Stop</button><button id="export" disabled>Export CSV</button></div>
+<p class="note">Keep the tab visible. A new run replaces the previous one. Export results before closing.</p></div></div>
+<dl><div><dt>Median</dt><dd id="median">—</dd></div><div><dt>95th percentile</dt><dd id="slow">—</dd></div><div><dt>Matched examples</dt><dd id="matches">0 / 0</dd></div></dl>
+<p id="first"></p>
+</section>
+<h2>How to interpret a run</h2>
+<p>The test runs the app’s analysis function on 850 × 850 pixels. It cycles through Indigo, Madder and Gold ten times. Timing starts once pixels are available and ends when the detector returns. A match requires all 25 labels to agree with the practice print. This checks consistency on known examples.</p>
+<p>The median and nearest-rank 95th percentile include every timed check, even a retake. The initial pass is reported separately. Slowdowns can reflect other apps or the browser. Compare complete runs under similar conditions.</p>
+<details><summary>What to record on a real phone</summary>
+<ol>
+<li>Note the phone, operating system, browser, build revision, power mode, charge level and whether it is plugged in. Avoid recording personal identifiers. Use the event phone only under the organiser’s instructions.</li>
+<li>Keep display brightness and ambient conditions consistent. Run three complete trials and export each result. Keep failures with the other rows. Label desktop and emulator runs separately.</li>
+<li>Measure the installed app separately. In a screen recording, time the interval between tapping Inspect print and the finished result on the two camera sheets. Include poor light and a rejected image in the test notes.</li>
+<li>Use the event’s prescribed tools for sustained performance, power and thermal evidence. A small change in displayed battery percentage over a short run cannot establish energy use per scan.</li>
+</ol>
+</details>
+<p class="note">No camera, network, device ID or login. Results stay in memory until exported. This tool cannot produce an official competition score.</p>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+</main><script>/* LOCAL_ENGINE */</script></body></html>
