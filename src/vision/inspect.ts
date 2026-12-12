@@ -8,6 +8,7 @@ export interface Spot extends Vec {
   kind:Category
   // Relative to the median apparent ink energy, not a color calibration.
   relativeInk:number
+  difference:string
   similarity:number
 }
 export interface Scan {
@@ -62,7 +63,7 @@ export function inspect(photo:Photo):Inspection {
     if(kind!=='usual')changes++
     const quality=c.similarity-Math.abs(c.contrastRatio-1)*.3
     if(kind==='usual' && quality>best){best=quality;reference=i}
-    return {x:c.expected.x,y:c.expected.y,kind,
+    return {x:c.expected.x,y:c.expected.y,kind,difference:c.difference,
       relativeInk:Math.round(c.contrastRatio*100),similarity:c.similarity}
   })
   if(changes>Math.max(2,spots.length*.28))return {ok:false,reason:'uncertain'}

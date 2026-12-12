@@ -17,6 +17,7 @@ export interface Comparison {
   expected: Vec
   similarity: number
   contrastRatio: number
+  difference: string
 }
 
 function patch(f:Field,c:Vec,u:Vec,v:Vec):Tile {
@@ -161,6 +162,10 @@ export function compare(f:Field,g:Grid) {
     const extra=keys.map((k,j)=>(raw[i][k]-mid[j])/(.06+mad[j]*1.4826))
     return {
       features:raw[i].concat(extra), center, expected,
+      // Signed 24 x 24 aligned ink differences, packed one byte per cell.
+      // This is an inspection aid, not a learned attention map.
+      difference:btoa(String.fromCharCode(...Uint8Array.from(a.tile,(x,k)=>
+        Math.round(128+Math.min(1,Math.max(-1,x-t[k]))*127)))),
       similarity:a.similarity, contrastRatio:raw[i][1]/Math.max(mid[1],.01)
     }
   })
