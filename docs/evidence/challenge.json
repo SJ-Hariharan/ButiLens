@@ -1,0 +1,68 @@
+[
+  {
+    "name": "probe-1929.76",
+    "width": 415,
+    "height": 322,
+    "selected": 24,
+    "matched": 24,
+    "result": "columns",
+    "repeatCount": 46,
+    "flags": 0
+  },
+  {
+    "name": "probe-1952.191",
+    "width": 465,
+    "height": 401,
+    "selected": 24,
+    "matched": 22,
+    "result": "columns",
+    "repeatCount": 28,
+    "flags": 0
+  },
+  {
+    "name": "probe-1952.197",
+    "width": 768,
+    "height": 719,
+    "selected": 24,
+    "matched": 24,
+    "result": "columns",
+    "repeatCount": 44,
+    "flags": 0
+  },
+  {
+    "name": "field-1929.76",
+    "width": 768,
+    "height": 768,
+    "selected": 0,
+    "matched": 0,
+    "result": "retake-pattern"
+  },
+  {
+    "name": "field-1952.191",
+    "width": 768,
+    "height": 768,
+    "selected": 0,
+    "matched": 0,
+    "result": "columns",
+    "repeatCount": 118,
+    "flags": 0
+  },
+  {
+    "name": "field-1952.197",
+    "width": 768,
+    "height": 768,
+    "selected": 0,
+    "matched": 0,
+    "result": "rows",
+    "repeatCount": 78,
+    "flags": 0
+  },
+  {
+    "name": "field-1952.194",
+    "width": 768,
+    "height": 768,
+    "selected": 0,
+    "matched": 0,
+    "result": "retake-pattern"
+  }
+]

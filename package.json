@@ -12,7 +12,11 @@
     "test:e2e": "playwright test",
     "android": "npm run build && bash scripts/apk.sh",
     "evaluate": "node --import tsx lab/evaluate.ts",
-    "transfer": "node --import tsx lab/transfer.ts"
+    "transfer": "node --import tsx lab/transfer.ts",
+    "challenge": "node --import tsx lab/challenge.ts",
+    "rehearse": "node scripts/rehearse.mjs",
+    "verify:evidence": "node scripts/verify-evidence.mjs",
+    "pitch": "node --import tsx scripts/pitch.mjs"
   },
   "engines": {
     "node": ">=20"

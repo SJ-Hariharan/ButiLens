@@ -1,0 +1,15 @@
+Training counts [48886  1300  1315  1331  1326] dimensions [25, 32, 16, 5]
+Epoch 6, validation log loss 0.00473
+Epoch 12, validation log loss 0.00321
+Epoch 18, validation log loss 0.00221
+Epoch 24, validation log loss 0.00210
+Epoch 30, validation log loss 0.00342
+Epoch 36, validation log loss 0.00228
+Quantized validation matrix (true classes = rows), loss 0.0015879412006990163
+[[8253    0    0    2    0]
+ [   0  220    0    0    0]
+ [   0    0  219    0    0]
+ [   0    0    0  220    0]
+ [   1    0    0    0  223]]
+Wrote src/vision/model.json 3367 bytes
+{ generated: 3200, accepted: 3087, matchedTiles: 63296 }
