@@ -4,7 +4,7 @@ import {createCanvas} from '@napi-rs/canvas'
 import {inspect} from '../src/vision/inspect'
 import {compareRoll,unpack} from '../src/vision/roll'
 import {paintCloth,type BlockChange,type Marks} from '../src/swatch/cloth'
-import {counts,openRoll,newPanel,revised} from '../src/app/roll-store'
+import {counts,openRoll,newPanel,reportFocus,revised} from '../src/app/roll-store'
 import type {Entry} from '../src/app/session'
 import type {Style} from '../src/swatch/motifs'
 
@@ -39,6 +39,16 @@ test('intact and one-off changes do not become roll-wide changes',()=>{
     assert.equal(compareRoll(original.profile!,other).state,'similar')
     assert.equal(other.spots.filter(s=>s.kind!=='usual').length,Object.keys(marks).length)
   }
+})
+test('a PDF pictures the skipped impression unless a person chose a different recheck',()=>{
+  const scanWithSkip=scan('none',5891,{11:'missing'})
+  const index=scanWithSkip.spots.findIndex(s=>s.kind==='missing')
+  assert.ok(index>0)
+  assert.equal(reportFocus({scan:scanWithSkip,decisions:{}},'similar'),index)
+  assert.equal(reportFocus({scan:scanWithSkip,decisions:{0:'check'}},'similar'),0)
+  assert.equal(reportFocus({scan:scanWithSkip,decisions:{[index]:'keep'}},'similar'),undefined)
+  assert.equal(reportFocus({scan:scanWithSkip,decisions:{0:'check'}},'repeat'),undefined)
+  assert.equal(reportFocus({scan:original,decisions:{}},'similar'),undefined)
 })
 test('camera quarter turns register to a common orientation',()=>{
   for(const angle of [1,2,3]){

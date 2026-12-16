@@ -1,5 +1,5 @@
 import {canvas,loadImage,native,type Translate} from './session'
-import {counts,rolls,type Panel,type Roll} from './roll-store'
+import {counts,reportFocus,rolls,type Panel,type Roll} from './roll-store'
 import {drawStamp,ring} from './roll-art'
 
 /**
@@ -97,10 +97,11 @@ export async function renderReport(r:Roll,t:Translate) {
       const current=await loadImage(entry.image)
       drawStamp(pen,approved,base,base.scan.reference,comparison?.transform)
       ring(pen,comparison);p.drawImage(crop,752,y+8,179,179)
-      drawStamp(pen,current,entry,entry.scan.reference)
+      const focus=reportFocus(entry,q.result)
+      drawStamp(pen,current,entry,focus??entry.scan.reference)
       ring(pen,comparison);p.drawImage(crop,951,y+8,179,179)
       print(t('Approved','स्वीकृत'),752,y+222,22,muted,600,179)
-      print(t('Panel','यह भाग'),951,y+222,22,muted,600,179)
+      print(focus===undefined?t('Panel','यह भाग'):t('Repeat ','बूटा ')+(focus+1),951,y+222,22,focus===undefined?muted:rust,600,179)
       print('#'+String(q.number).padStart(2,'0')+'   '+(q.label||t('Panel','भाग')),60,y+32,30,ink,710,440)
       print(status(q,t),530,y+32,25,q.disposition==='hold'?rust:green,730,202)
       const support=q.result==='repeat'?'   ·   '+q.support+'/'+q.positions:''

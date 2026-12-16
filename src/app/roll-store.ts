@@ -27,6 +27,16 @@ export interface Roll {
   closed?:number
 }
 export interface RollPhoto {entry:Entry;comparison?:Comparison}
+/** A shared change needs the typical stamp under its registered overlay.
+ * Otherwise show the first manual recheck or an unresolved individual flag.
+ * A consciously kept difference must not outrank an unresolved one. */
+export function reportFocus({scan,decisions}:Pick<Entry,'scan'|'decisions'>,state:Panel['result']){
+  if(state==='repeat')return undefined
+  const recheck=scan.spots.findIndex((_,i)=>decisions[i]==='check')
+  if(recheck>=0)return recheck
+  const local=scan.spots.findIndex((s,i)=>s.kind!=='usual'&&decisions[i]!=='keep')
+  return local<0?undefined:local
+}
 export function counts(r:Roll){
   const hold=r.panels.filter(p=>p.disposition==='hold').length
   const resolved=r.panels.filter(p=>p.disposition==='resolved').length
