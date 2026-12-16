@@ -14,7 +14,7 @@ The [cover image](../design/printing-block.png) was created in the built-in Open
 
 ## Photographs
 
-The Cleveland Museum of Art, purchase from the J. H. Wade Fund. Public-domain images under the museum’s CC0 Open Access programme. The four [development crops](../lab/fixtures/README.md) and four [later checks](../lab/challenge/README.md) have accession links, original sources and crop coordinates. Only [Fragment, 1925.678](https://www.clevelandart.org/art/1925.678) is included as a museum example in the actual application. No image has ground-truth quality grades.
+The Cleveland Museum of Art, purchase from the J. H. Wade Fund. Public-domain images under the museum’s CC0 Open Access programme. The [development crops](../lab/fixtures/README.md), [later checks](../lab/challenge/README.md) and [panel pairs](../lab/panels/README.md) include source records and crop coordinates. The app includes [Fragment, 1925.678](https://www.clevelandart.org/art/1925.678) for a single-section scan and two non-overlapping areas of [Fragment, 1952.192](https://www.clevelandart.org/art/1952.192) for an on-device comparison. No image has ground-truth quality grades.
 
 ## Runtime materials
 

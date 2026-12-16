@@ -30,6 +30,7 @@ function statusText(markCount:number,t:(a:string,b:string)=>string){
 }
 
 interface ResultProps {
+  panel?:'review'|'read'
   entry:Entry
   update:(entry:Entry)=>void
   save:(entry:Entry)=>Promise<boolean>
@@ -39,7 +40,7 @@ interface ResultProps {
   fromBook:boolean
   toast:(message:string)=>void
 }
-export function Result({entry,update,save,back,finish,saved,fromBook,toast}:ResultProps){
+export function Result({entry,update,save,back,finish,saved,fromBook,toast,panel}:ResultProps){
   const {t,hindi}=useLanguage()
   const {scan,decisions}=entry
   const ids=flags(entry), initial=ids.find(i=>!decisions[i])??ids[0]??-1
@@ -102,7 +103,7 @@ export function Result({entry,update,save,back,finish,saved,fromBook,toast}:Resu
       transform:'translate(-50%,-50%) rotate('+Math.atan2(scan.u.y,scan.u.x)+'rad)'}
   }
   return <div class="flow result">
-    <Bar title={fromBook?t('Saved check','सहेजी हुई जाँच'):t('Inspection','जाँच का नतीजा')} back={back}
+    <Bar title={panel?t('Individual prints','अलग-अलग बूटे'):fromBook?t('Saved check','सहेजी हुई जाँच'):t('Inspection','जाँच का नतीजा')} back={back}
       end={<button class="icon" disabled={working} aria-label={t('Export image','रिपोर्ट डाउनलोड करें')} onClick={exportImage}><Download size={22}/></button>}/>
     <div class="split">
       <div class="lead">
@@ -146,20 +147,21 @@ export function Result({entry,update,save,back,finish,saved,fromBook,toast}:Resu
               <span><ZoomIn size={15}/>{t('Compare','तुलना करें')}</span>
             </div>
           </button>
-          <div class="decisions">
+          {panel!=='read'&&<div class="decisions">
             <button aria-pressed={decisions[current]==='keep'} onClick={()=>{if(sel.kind==='usual'&&!decisions[current])setCurrent(ids[0]??-1);else decide('keep')}}><Check size={18}/>{sel.kind==='usual'?decisions[current]?t('Unmark','हटाएँ'):t('Done','बंद करें'):t('Keep','स्वीकार')}</button>
             <button aria-pressed={decisions[current]==='check'} onClick={()=>decide('check')}><Flag size={17}/>{t('Check again','फिर जाँचें')}</button>
           </div>
+          }
         </section>:<section class="no-flags">
           <div class="step-icon"><CheckCheck/></div>
           <div><strong>{t('Similar impressions','एक जैसी छपाई')}</strong>
           <p>{t('Check by eye too. Tap any repeat to compare it or mark it yourself.','आँख से भी जाँचें। तुलना या निशान लगाने के लिए किसी भी बूटे पर टैप करें।')}</p></div>
         </section>}
         {count>0&&<div class="progress-line"><span>{t(marked+' to recheck',marked+' फिर जाँचें')}</span><span>{pending?t(pending+' undecided',pending+' बाकी'):t('All reviewed','सभी जाँचे गए')}</span></div>}
-        <div class="actions save">
+        {panel?<button class="primary full save" onClick={back}>{t('Back to roll','थान पर लौटें')}</button>:<div class="actions save">
           <button class="primary" disabled={working} onClick={()=>setShowSave(true)}>{saved?<PencilLine size={18}/>:<Bookmark size={18}/>}{saved?t('Rename','नाम बदलें'):fromBook?t('Save changes','बदलाव सहेजें'):t('Save check','सहेजें')}</button>
           <button class="secondary" onClick={finish}>{t('New scan','नई जाँच')}</button>
-        </div>
+        </div>}
         <small class="hint">{saved?<><ShieldCheck size={14}/>{t('Saved on this device','इसी डिवाइस पर सहेजा गया')}</>:t('Review aid only. Inspect the full cloth by eye.','सहायक जाँच। पूरा कपड़ा आँख से भी जाँचें।')}</small>
       </div>
     </div>

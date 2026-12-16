@@ -66,6 +66,11 @@ public final class CaptureActivity extends Activity implements
     private int lastHint=-1;
     private long steadySince,lastHintTime;
     private int generation, frameCount;
+    private final FrameGuide frameGuide=new FrameGuide();
+    private final int[] thumb=new int[FrameGuide.SIZE*FrameGuide.SIZE];
+    private int quality=FrameGuide.WAITING;
+    private long previewAt;
+    private Bitmap sample;
 
     private int dp(int px) { return Math.round(getResources().getDisplayMetrics().density*px); }
     private String t(String en,String hi) { return hindi ? hi : en; }
@@ -173,6 +178,9 @@ public final class CaptureActivity extends Activity implements
     }
     private void closeCamera(){
         generation++;opening=false;ready=false;frameCount=0;lastHint=-1;steadySince=0;
+        previewAt=0;quality=FrameGuide.WAITING;frameGuide.reset();
+        java.util.Arrays.fill(thumb,0);
+        if(sample!=null){sample.recycle();sample=null;}
         shutter.setEnabled(false);
         if(session!=null){session.close();session=null;}
         if(camera!=null){camera.close();camera=null;}
@@ -301,7 +309,8 @@ public final class CaptureActivity extends Activity implements
         lastHintTime=now;
         boolean level=hasGravity && Math.hypot(ax,ay)<1.48 && az>8.7;
         boolean still=gyro==null || (hasGyro && rotation<.11);
-        int id=!hasGravity?0:!level?1:!still?2:auto?4:3;
+        boolean readable=quality==FrameGuide.GOOD && now-previewAt<850;
+        int id=!readable?(quality==FrameGuide.GOOD?FrameGuide.WAITING:quality):!hasGravity?0:!level?1:!still?2:auto?4:3;
         if(id!=lastHint){
             lastHint=id;
             String hint;
@@ -310,11 +319,15 @@ public final class CaptureActivity extends Activity implements
                 case 2:hint=t("Hold still","फ़ोन स्थिर रखें");break;
                 case 3:hint=t("Level and steady","फ़ोन सीधा और स्थिर है");break;
                 case 4:hint=t("Hold still for auto capture","ऑटो फ़ोटो के लिए स्थिर रखें");break;
+                case FrameGuide.DARK:hint=t("Add light","रोशनी बढ़ाएँ");break;
+                case FrameGuide.GLARE:hint=t("Reduce glare","चमक घटाएँ");break;
+                case FrameGuide.FLAT:hint=t("Find a sharper pattern","साफ़ डिज़ाइन चुनें");break;
+                case FrameGuide.MOVING:hint=t("Hold still","फ़ोन स्थिर रखें");break;
                 default:hint=t("Frame a flat section","सपाट हिस्सा चुनें");
             }
-            status.setText(hint);status.setTextColor(level&&still?MINT:YELLOW);
+            status.setText(hint);status.setTextColor(level&&still&&readable?MINT:YELLOW);
         }
-        if(level&&still&&auto){
+        if(level&&still&&readable&&auto){
             if(steadySince==0)steadySince=now;
             if(now-steadySince>=750)capture();
         }else steadySince=0;
@@ -326,6 +339,20 @@ public final class CaptureActivity extends Activity implements
     @Override public boolean onSurfaceTextureDestroyed(SurfaceTexture t){closeCamera();return true;}
     @Override public void onSurfaceTextureUpdated(SurfaceTexture t){
         if(!ready&&++frameCount>=3){ready=true;shutter.setEnabled(true);shutter.setAlpha(1);}
+        long now=SystemClock.elapsedRealtime();
+        // Reuse a 96x96 thumbnail, at most four times a second. On devices
+        // without preview readback the manual shutter remains available.
+        if(active && ready && !taking && now-previewAt>=250) {
+            previewAt=now;
+            int n=FrameGuide.SIZE;
+            try {
+                if(sample==null)sample=Bitmap.createBitmap(n,n,Bitmap.Config.ARGB_8888);
+                if(preview.getBitmap(sample)!=null){
+                    sample.getPixels(thumb,0,n,0,0,n,n);
+                    quality=frameGuide.inspect(thumb);
+                }else quality=FrameGuide.WAITING;
+            }catch(RuntimeException e){quality=FrameGuide.WAITING;}
+        }
         updateHint();
     }
 

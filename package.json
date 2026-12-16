@@ -5,9 +5,9 @@
   "type": "module",
   "description": "A pocket print check for hand block printers.",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node --import tsx scripts/build.mjs",
     "check": "tsc --noEmit",
-    "dev": "node scripts/build.mjs --serve",
+    "dev": "node --import tsx scripts/build.mjs --serve",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "android": "npm run build && bash scripts/apk.sh",

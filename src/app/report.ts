@@ -45,7 +45,7 @@ export async function makeReport(entry:Entry,t:Translate,hindi:boolean) {
   })
   const end=y0+72*marks.length
   line(t('Review aid only. Check the rest of the cloth by eye.','सहायक जाँच। बाकी कपड़े को आँख से भी जाँचें।'),60,end+15,30,600)
-  line(entry.source==='archive'?'The Cleveland Museum of Art · 1925.678 · CC0':
+  line(entry.source==='archive'?'The Cleveland Museum of Art · '+(entry.accession||'1925.678')+' · CC0':
        entry.source==='practice'?t('Simulated textile for practice','अभ्यास के लिए बनाया गया कपड़ा'):
        t('On-device inspection of one photographed section','फ़ोन पर एक हिस्से की जाँच'),60,end+76,26,500,gray)
   return sheet.toDataURL('image/jpeg',.93)

@@ -2,6 +2,8 @@ import { build } from 'esbuild'
 import sharp from 'sharp'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import {createCanvas} from '@napi-rs/canvas'
+import {paintCloth} from '../src/swatch/cloth.ts'
 
 const text=p=>readFile(p,'utf8')
 const version=JSON.parse(await text('package.json')).version
@@ -13,13 +15,28 @@ const notices=['preact','lucide-preact','@fontsource-variable/dm-sans','@fontsou
 const licenses=(await Promise.all(notices.map(async p=>p+'\n'+await text('node_modules/'+p+'/LICENSE')))).join('\n\n')
 const source='The Cleveland Museum of Art, Fragment, Rajasthan, 1800s. Purchase from the J. H. Wade Fund, 1925.678. CC0, cropped. https://www.clevelandart.org/art/1925.678'
 const credit='Original editorial image generated with OpenAI ImageGen. Practice prints drawn in code. Developed with assistance from OpenAI Codex.'
-const credits=[source,credit,licenses].join('\n\n')
+const second='The Cleveland Museum of Art, Fragment, Rajasthan or Northern Deccan, 1700s. Purchase from the J. H. Wade Fund, 1952.192. Two non-overlapping crops of one CC0 photograph. https://www.clevelandart.org/art/1952.192'
+const credits=[source,second,credit,licenses].join('\n\n')
+const pair=await Promise.all(['a','b'].map(async side=>'data:image/jpeg;base64,'+(await readFile('lab/panels/1952.192-'+side+'.jpg')).toString('base64')))
 const hero=await sharp('design/printing-block.png').resize({width:1180}).webp({quality:86}).toBuffer()
 const archive=await readFile('lab/fixtures/1925.678-crop.jpg')
+// Keep the practice inputs comparable across WebView and desktop rasterizers.
+// Bake only the images. Findings, maps and counts still come from the pixels
+// at run time. The single-section swatch editor remains fully editable.
+const samples={}
+await mkdir('dist/samples',{recursive:true})
+for(const mode of ['base','crown','smear','none','local','gul']){
+  const stamp=createCanvas(850,850)
+  paintCloth(stamp.getContext('2d'),mode==='gul'?'gul':'neel',mode==='local'?{11:'missing'}:{},
+    mode==='base'?3572:5891,mode==='crown'||mode==='smear'?mode:'none')
+  const image=await sharp(stamp.toBuffer('image/png')).resize(640).webp({quality:84}).toBuffer()
+  samples[mode]='data:image/webp;base64,'+image.toString('base64')
+  await writeFile('dist/samples/'+mode+'.webp',image)
+}
 const inline={ __WORKER__:await single('src/worker.ts'),__HERO__:'data:image/webp;base64,'+hero.toString('base64'),
-  __ARCHIVE__:'data:image/jpeg;base64,'+archive.toString('base64'),__LICENSES__:credits,__VERSION__:version }
+  __ROLL_INPUTS__:samples,__PAIR__:pair,__ARCHIVE__:'data:image/jpeg;base64,'+archive.toString('base64'),__LICENSES__:credits,__VERSION__:version }
 const script=await single('src/app/main.tsx',{define:Object.fromEntries(Object.entries(inline).map(([k,v])=>[k,JSON.stringify(v)]))})
-const css=await single('src/app/styles.css')
+const css=await single('src/app/styles.css')+await single('src/app/roll.css')
 const icon=await text('design/mark.svg')
 const html=`<!doctype html>
 <html lang="en"><head>

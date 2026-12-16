@@ -1,4 +1,7 @@
 .tools/
+.claude/
+.codex/
+.idea/
 .research/
 .work/
 .venv/

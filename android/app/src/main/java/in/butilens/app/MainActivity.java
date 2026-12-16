@@ -120,7 +120,13 @@ public final class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void saveImage(String data, String name) {
-            if (data == null || data.length() > 6000000 || !data.startsWith("data:image/jpeg;base64,")) {
+            save(data,name,"image/jpeg",6000000);
+        }
+        @JavascriptInterface public void savePdf(String data, String name) {
+            save(data,name,"application/pdf",24000000);
+        }
+        private void save(String data, String name, String mime, int limit) {
+            if (name == null || data == null || data.length() > limit || !data.startsWith("data:"+mime+";base64,")) {
                 event("exportError");
                 return;
             }
@@ -129,7 +135,7 @@ public final class MainActivity extends Activity {
                 pendingReport = data.substring(data.indexOf(',')+1);
                 try {
                     Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
-                            .addCategory(Intent.CATEGORY_OPENABLE).setType("image/jpeg");
+                            .addCategory(Intent.CATEGORY_OPENABLE).setType(mime);
                     intent.putExtra(Intent.EXTRA_TITLE, name.replaceAll("[^A-Za-z0-9_.-]", "_"));
                     startActivityForResult(intent, EXPORT);
                 } catch (RuntimeException e) { pendingReport=null; event("exportError"); }

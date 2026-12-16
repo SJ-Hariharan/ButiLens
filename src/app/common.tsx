@@ -1,6 +1,6 @@
 import { createContext, type ComponentChildren } from 'preact'
 import { useContext, useEffect, useRef } from 'preact/hooks'
-import { ArrowLeft, BookOpen, BookMarked, ScanLine, X, Languages } from 'lucide-preact'
+import { ArrowLeft, BookOpen, BookMarked, Layers, ScanLine, X, Languages } from 'lucide-preact'
 import { paintCloth } from '../swatch/cloth'
 import type { Style } from '../swatch/motifs'
 import type { Translate } from './session'
@@ -26,10 +26,10 @@ export function LanguageButton(){
     <Languages size={17}/><span lang={hindi?'en':'hi'}>{hindi?'English':'हिन्दी'}</span>
   </button>
 }
-export type Tab='home'|'book'|'guide'
+export type Tab='home'|'book'|'guide'|'rolls'
 export function Header({tab,goto}:{tab:Tab;goto:(tab:Tab)=>void}){
   const {t}=useLanguage()
-  const tabs=[{key:'home',icon:ScanLine,title:t('Inspect','जाँच')},{key:'book',icon:BookMarked,title:t('Logbook','रिकॉर्ड')},{key:'guide',icon:BookOpen,title:t('Guide','गाइड')}] as const
+  const tabs=[{key:'home',icon:ScanLine,title:t('Inspect','जाँच')},{key:'rolls',icon:Layers,title:t('Rolls','थान')},{key:'book',icon:BookMarked,title:t('Logbook','रिकॉर्ड')},{key:'guide',icon:BookOpen,title:t('Guide','गाइड')}] as const
   return <header class="header"><div class="topbar">
     <button class="wordmark" onClick={()=>goto('home')} aria-label={t('ButiLens home','ButiLens होम')}><Rosette/>ButiLens</button>
     <nav class="nav" aria-label={t('Main','मुख्य मेन्यू')}>{tabs.map(({key,icon:Icon,title})=>

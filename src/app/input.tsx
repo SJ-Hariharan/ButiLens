@@ -6,6 +6,7 @@ import { clothSize, paintCloth, presets, side, type Change, type Marks } from '.
 import type { Style } from '../swatch/motifs'
 import { archivesLabel, guidance } from './labels'
 import type { Retake } from '../vision/extract'
+import {frameGuide,previewSize,type Feedback} from '../vision/preview'
 
 type Back={back:()=>void}
 type Send={run:(c:HTMLCanvasElement)=>void}
@@ -67,6 +68,8 @@ export function CameraView({back,captured,choose}:Back&{captured:(src:string)=>v
   const {t}=useLanguage()
   const stream=useRef<HTMLVideoElement>(null)
   const [state,setState]=useState<'loading'|'ready'|'denied'>('loading')
+  const [auto,setAuto]=useState(false),[quality,setQuality]=useState<Feedback>('waiting')
+  const snapped=useRef(false)
   useEffect(()=>{
     let tracks:MediaStreamTrack[]=[],disposed=false
     ;(async()=>{
@@ -83,11 +86,40 @@ export function CameraView({back,captured,choose}:Back&{captured:(src:string)=>v
     return ()=>{disposed=true;tracks.forEach(track=>track.stop())}
   },[])
   const snap=()=>{
+    if(snapped.current)return
     const v=stream.current!, size=Math.min(v.videoWidth,v.videoHeight)
     if(!size){setState('denied');return}
+    snapped.current=true
     const c=canvas(Math.min(size,1320),Math.min(size,1320))
     c.getContext('2d')!.drawImage(v,(v.videoWidth-size)/2,(v.videoHeight-size)/2,size,size,0,0,c.width,c.height)
     captured(c.toDataURL('image/jpeg',.96))
+  }
+  useEffect(()=>{
+    if(state!=='ready')return
+    const test=frameGuide(),c=canvas(previewSize,previewSize)
+    const p=c.getContext('2d',{willReadFrequently:true})!
+    let since=0
+    const timer=window.setInterval(()=>{
+      const v=stream.current
+      if(document.hidden||!v||v.readyState<2||v.paused){since=0;return}
+      const side=Math.min(v.videoWidth,v.videoHeight)
+      if(!side)return
+      try{
+        p.drawImage(v,(v.videoWidth-side)/2,(v.videoHeight-side)/2,side,side,0,0,previewSize,previewSize)
+        const result=test(p.getImageData(0,0,previewSize,previewSize).data)
+        setQuality(result)
+        if(auto&&result==='ready'){
+          if(!since)since=performance.now()
+          if(performance.now()-since>=750)snap()
+        }else since=0
+      }catch{since=0;setQuality('waiting')}
+    },240)
+    return ()=>window.clearInterval(timer)
+  },[state,auto])
+  const hints:Record<Feedback,string>={
+    waiting:t('Frame the cloth','कपड़ा फ़्रेम में लें'),dark:t('Add light','रोशनी बढ़ाएँ'),
+    bright:t('Reduce glare','चमक घटाएँ'),flat:t('Find a sharper pattern','साफ़ डिज़ाइन चुनें'),
+    moving:t('Hold still','फ़ोन स्थिर रखें'),ready:auto?t('Hold for auto capture','ऑटो फ़ोटो के लिए स्थिर रखें'):t('Steady','स्थिर')
   }
   return <div class="flow camera">
     <Bar title={t('Camera','कैमरा')} back={back}/>
@@ -102,9 +134,14 @@ export function CameraView({back,captured,choose}:Back&{captured:(src:string)=>v
         <video ref={stream} autoPlay muted playsInline/>
         <div class="camera-grid"/><span class="corners"/>
         {state==='loading'&&<LoaderCircle class="spinner" size={35}/>}
+        {state==='ready'&&<span class={'frame-guide '+quality}>{hints[quality]}</span>}
       </div>
       <p>{t('Hold parallel to the cloth. Fill the frame with 4–8 repeats across.','फ़ोन कपड़े के समानांतर रखें। एक कतार में 4–8 बूटे दिखाएँ।')}</p>
-      <button class="shutter" onClick={snap} disabled={state!=='ready'} aria-label={t('Capture','फ़ोटो लें')}><Camera/></button>
+      <div class="camera-actions">
+        <button class="secondary auto" aria-pressed={auto} disabled={state!=='ready'} onClick={()=>setAuto(!auto)}>{auto?t('Auto on','ऑटो चालू'):t('Auto off','ऑटो बंद')}</button>
+        <button class="shutter" onClick={snap} disabled={state!=='ready'} aria-label={t('Capture','फ़ोटो लें')}><Camera/></button>
+        <button class="textlink" onClick={choose}><Images size={19}/>{t('Photo','फ़ोटो')}</button>
+      </div>
     </div>}
   </div>
 }

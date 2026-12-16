@@ -7,8 +7,9 @@ import {flags,sourceName,styleName,type Summary, type Entry} from './session'
 import {archivesLabel} from './labels'
 
 const patterns=['neel','gul','sona'] as const
-export function Home({capture,choose,practice,archive,guide}:{
+export function Home({capture,choose,practice,archive,guide,roll}:{
   capture:()=>void;choose:()=>void;practice:(s:Style)=>void;archive:()=>void;guide:()=>void
+  roll:(demo:boolean)=>void
 }) {
   const {t}=useLanguage()
   return <div class="home">
@@ -23,6 +24,14 @@ export function Home({capture,choose,practice,archive,guide}:{
       <div class="actions">
         <button class="primary" onClick={capture}><Camera size={22}/>{t('Open camera','कैमरा खोलें')}</button>
         <button class="secondary" onClick={choose}><Images size={21}/>{t('Use photo','फ़ोटो चुनें')}</button>
+      </div>
+      <div class="roll-feature">
+        <button class="roll-home" onClick={()=>roll(false)}>
+          <span class="roll-seal"><Rosette size={31}/></span>
+          <span><b>{t('Compare a roll','थान मिलाएँ')}</b><small>{t('Catch a change that repeats everywhere.','हर बूटे में एक जैसा बदलाव पकड़ें।')}</small></span>
+          <ChevronRight size={18}/>
+        </button>
+        <button class="roll-demo-link" onClick={()=>roll(true)}>{t('Try roll demo','डेमो देखें')} <ArrowRight size={16}/></button>
       </div>
     </section>
     <section class="samples">
@@ -70,12 +79,21 @@ export function Guide({archive,practice}:{archive:()=>void;practice:()=>void}) {
         <p>{t('The classifier was trained on simulated prints. The displayed time covers local analysis, excluding photo capture, loading and display.','मॉडल का प्रशिक्षण बनाए गए नमूनों पर हुआ है। समय सिर्फ़ तस्वीर के विश्लेषण का है।')}</p>
       </details>
       <details>
+        <summary>{t('Compare a whole roll','पूरा थान कैसे मिलाएँ')}<ChevronDown/></summary>
+        <p>{t('A single photo can miss a change shared by every print. In Rolls, approve a good section by eye. Photograph later panels with the same motif, light and background. The phone compares the typical shapes and checks how many impressions support the difference.','एक फ़ोटो में सभी बूटों की एक जैसी कमी छूट सकती है। थान में आँख से जाँचा हुआ अच्छा नमूना स्वीकारें। आगे के भागों में वही बूटा, रोशनी और पृष्ठभूमि रखें। फ़ोन दोनों आकार मिलाकर गिनता है कि एक ही जगह कितने बूटे बदले हैं।')}</p>
+        <p>{t('Slide between aligned prints, then check individual marks. Hold a panel with its position and a note. Release it after inspection by hand. Export an illustrated PDF before you clear the record.','मिले हुए बूटे खिसकाकर देखें और हर निशान जाँचें। जगह और टिप्पणी के साथ भाग रोकें। कपड़ा देखकर ही उसे छोड़ें। रिकॉर्ड हटाने से पहले चित्रों वाली PDF सहेजें।')}</p>
+      </details>
+      <details>
+        <summary>{t('When to use auto capture','ऑटो फ़ोटो कब लें')}<ChevronDown/></summary>
+        <p>{t('Turn on Auto if you need a steady shot. The preview checks light, contrast and movement. The Android app also checks level when a gravity sensor or accelerometer is available. You can always press the shutter yourself.','स्थिर फ़ोटो के लिए ऑटो चालू करें। कैमरा रोशनी, साफ़ छपाई और हलचल जाँचता है। सेंसर होने पर Android ऐप फ़ोन का झुकाव भी जाँचता है। आप खुद भी फ़ोटो ले सकते हैं।')}</p>
+      </details>
+      <details>
         <summary>{t('Limits and retakes','सीमाएँ और दोबारा जाँच')}<ChevronDown/></summary>
         <p>{t('Check every section by eye too. The tool can miss subtle marks, uniform errors or changes in colour. Dense all-over prints, stripes, mixed motifs and unevenly spaced rows can defeat the grid. Only the marked frame is checked.','हर हिस्सा आँख से भी देखें। छोटे निशान, हर बूटे में एक ही कमी या रंग का फ़र्क छूट सकता है। घनी छपाई, धारियाँ, मिले-जुले बूटे और अनियमित कतारें मुश्किल हैं। जाँच केवल चुने हुए हिस्से की है।')}</p>
       </details>
       <details>
         <summary>{t('Photos, privacy and storage','फ़ोटो और गोपनीयता')}<ChevronDown/></summary>
-        <p>{t('Analysis runs here without a server. Only saved checks enter this device’s local logbook. Clearing app or browser storage removes them. Export a copy to keep it elsewhere.','जाँच इसी डिवाइस पर होती है। रिकॉर्ड में केवल आपके सहेजे गए नतीजे रहते हैं। ऐप या ब्राउज़र का डेटा मिटाने पर ये भी मिट जाएँगे। कॉपी रखने के लिए डाउनलोड करें।')}</p>
+        <p>{t('Photos are analysed here. Approving a reference or saving a panel stores a copy on this device. Saved single checks appear in Logbook. Clearing the app or browser data erases these records. Keep exported images and reports private if they show a workshop design.','जाँच इसी डिवाइस पर होती है। स्वीकृत नमूना और सहेजे गए भाग इसी डिवाइस पर रहते हैं। अलग जाँच रिकॉर्ड में मिलती है। ऐप या ब्राउज़र का डेटा मिटाने से रिकॉर्ड भी हट जाएँगे। डिज़ाइन वाली रिपोर्ट निजी रखें।')}</p>
       </details>
       <button class="archive" onClick={archive}><img src={archiveSrc} alt=""/><div><strong>{t('Test a museum photograph','संग्रहालय की फ़ोटो जाँचें')}</strong><small>{archivesLabel(t)}</small></div></button>
       <button class="textlink attribution" onClick={()=>setShow(true)}><Info size={15}/>{t('Credits and licenses','श्रेय और लाइसेंस')} · {__VERSION__}</button>

@@ -5,22 +5,28 @@ import { Header,LanguageContext,Sheet,type Tab } from './common'
 import { Home,Guide,Logbook } from './home'
 import { CameraView,CropView,Practice,RetakeView } from './input'
 import { Result } from './result'
-import { analyze,archiveSrc,book,decodeFile,native,shrink,signal,type Entry,type Summary,type Source } from './session'
+import { archiveSrc,book,decodeFile,native,inspectSection,signal,type Entry,type Summary,type Source } from './session'
+import { RollFlow,RollList,type RollStart,type RollEvent } from './roll'
 import { presets,type Marks } from '../swatch/cloth'
 import type { Style } from '../swatch/motifs'
 import type { Retake } from '../vision/extract'
 
-type Route=Tab|'practice'|'capture'|'crop'|'result'|'retake'
-const mainTabs:Tab[]=['home','book','guide']
+type Route=Tab|'practice'|'capture'|'crop'|'result'|'retake'|'roll'
+const mainTabs:Tab[]=['home','rolls','book','guide']
 const top=(r:Route):r is Tab=>(mainTabs as string[]).includes(r)
 const langKey='butilens-lang'
 // An explicit practice link opens the editor. It can never grant access to a
 // camera or photo, automatically start a scan or set the model's output.
 const sampleLink=!native&&location.hash==='#indigo'
+const museumLink=!native&&location.hash==='#museum'
+const rollLink=!!museumLink||(!native&&location.hash==='#roll')
 function App(){
   const [hindi,setHindi]=useState(()=>{try{return localStorage.getItem(langKey)==='hi'}catch{return false}})
   const t=(en:string,hi:string)=>hindi?hi:en
-  const [route,setRoute]=useState<Route>(sampleLink?'practice':'home')
+  const [route,setRoute]=useState<Route>(sampleLink?'practice':rollLink?'roll':'home')
+  const [start,setStart]=useState<RollStart>({mode:museumLink?'museum':'demo'})
+  const rollEvent=useRef<RollEvent|undefined>(undefined)
+  const startRoll=(intent:RollStart)=>{setStart(intent);setRoute('roll')}
   const [previous,setPrevious]=useState<Tab>('home')
   const [photo,setPhoto]=useState(''), [source,setSource]=useState<Source>(sampleLink?'practice':'photo')
   const [pattern,setPattern]=useState<Style>('neel'),[marks,setMarks]=useState<Marks>(sampleLink?{...presets.neel}:{})
@@ -40,6 +46,11 @@ function App(){
   }
   const go=(to:Route)=>{
     if(top(to)) {
+      // Clear the launch shortcut in the same navigation as leaving it.
+      // A refresh can arrive before the next paint or passive effect.
+      if(!native&&['#indigo','#roll','#museum'].includes(location.hash)){
+        try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{/* local files */}
+      }
       setEntry(undefined);setSaved(false);setChanged(false);setPhoto('');setFromBook(false);setPrevious(to)
       setNotice('')
     }
@@ -52,6 +63,7 @@ function App(){
     const sheet=document.querySelector('dialog[open]')
     if(sheet){sheet.dispatchEvent(new Event('cancel',{cancelable:true}));return}
     if(busy)return
+    if(route==='roll'&&rollEvent.current?.('back'))return
     if(route==='home'){native?.close();return}
     if(route==='result'||route==='retake')workflowBack()
     else if(top(route))go('home')
@@ -81,17 +93,11 @@ function App(){
     setChanged(false)
     signal()
     try{
-      const section=shrink(c,920)
-      const result=await analyze(()=>section.getContext('2d')!.getImageData(0,0,section.width,section.height))
+      const result=await inspectSection(c,source,pattern)
       if(!result.ok){setReason(result.reason);setRoute('retake');return}
-      const timestamp=Date.now()
-      const entry:Entry={
-        id:String(timestamp)+'-'+Math.random().toString(36).slice(2,9),
-        image:section.toDataURL('image/jpeg',.94),thumb:shrink(section,176).toDataURL('image/jpeg',.83),
-        timestamp,source,pattern:source==='practice'?pattern:undefined,scan:result,name:'',decisions:{}
-      }
+      const {entry}=result
       setEntry(entry);setFromBook(false);setSaved(false)
-      setRoute('result');signal(result.spots.some(s=>s.kind!=='usual')?2:1)
+      setRoute('result');signal(entry.scan.spots.some(s=>s.kind!=='usual')?2:1)
     } catch {toast(t('Analysis could not start. Please try again.','जाँच शुरू नहीं हुई। फिर कोशिश करें।'))}
     finally{setBusy(false)}
   }
@@ -130,11 +136,12 @@ function App(){
   },[route])
   useEffect(()=>{
     window.butiEvent=(kind,value='')=>{
-      if(kind==='back')back()
+      if(kind==='back'){back();return}
+      if(route==='roll'&&rollEvent.current?.(kind,value))return
       if(kind==='camera'||kind==='photo')showPhoto('data:image/jpeg;base64,'+value,kind)
       if(kind==='storage')photoError()
       if(kind==='cameraUnavailable')toast(t('Allow camera access or use a photo.','कैमरे की अनुमति दें या फ़ोटो चुनें।'))
-      if(kind==='exported')toast(t('Image saved','रिपोर्ट सहेजी गई'))
+      if(kind==='exported')toast(t('Report saved','रिपोर्ट सहेजी गई'))
       if(kind==='exportError')toast(t('Could not save the report.','रिपोर्ट सहेजी नहीं गई।'))
       if(kind==='noVoice')toast(t('No offline voice for this language.','इस भाषा की ऑफ़लाइन आवाज़ उपलब्ध नहीं है।'))
     }
@@ -144,13 +151,10 @@ function App(){
   browserBack.current=back
   useEffect(()=>{
     if(native)return
-    if(top(route)&&location.hash==='#indigo'){
-      try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{/* local files */}
-    }
     if(!top(route)&&!history.state?.buti) {
       try{history.pushState({buti:true},'')}catch{/* Embedders can disable history. */}
     }
-    const pop=()=>{if(!top(route)){browserBack.current();if(route==='result'||route==='retake')history.pushState({buti:true},'')}}
+    const pop=()=>{if(!top(route)){browserBack.current();if(route==='result'||route==='retake'||route==='roll')history.pushState({buti:true},'')}}
     window.addEventListener('popstate',pop)
     return ()=>window.removeEventListener('popstate',pop)
   },[route])
@@ -159,7 +163,9 @@ function App(){
       onChange={e=>{const file=e.currentTarget.files?.[0];if(file)void loadFile(file);e.currentTarget.value=''}}/>
     {top(route)&&<Header tab={route} goto={go}/>}
     <main tabIndex={-1} class={top(route)?'root':'workflow'}>
-      {route==='home'&&<Home capture={capture} choose={choose} practice={openPractice} archive={archive} guide={()=>go('guide')}/>}
+      {route==='home'&&<Home capture={capture} choose={choose} practice={openPractice} archive={archive} guide={()=>go('guide')} roll={demo=>startRoll({mode:demo?'demo':'new'})}/>}
+      {route==='rolls'&&<RollList open={startRoll}/>}
+      {route==='roll'&&<RollFlow start={start} event={rollEvent} leave={tabBack} list={()=>go('rolls')} toast={toast}/>}
       {route==='guide'&&<Guide archive={archive} practice={()=>openPractice('neel')}/>}
       {route==='book'&&<Logbook items={items} open={open} remove={remove} start={()=>go('home')} error={storageError}/>}
       {route==='capture'&&<CameraView back={tabBack} captured={src=>showPhoto(src,'camera')} choose={choose}/>}

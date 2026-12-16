@@ -10,6 +10,7 @@ export interface Entry {
   thumb:string
   source:Source
   pattern?:Style
+  accession?:'1925.678'|'1952.192'
   scan:Scan
   decisions:Record<number,Decision>
   name:string
@@ -17,6 +18,7 @@ export interface Entry {
 export type Summary=Omit<Entry,'image'>
 export type Translate=(en:string,hi:string)=>string
 export const archiveSrc=__ARCHIVE__
+export const museumPair=__PAIR__
 export const native=window.ButiNative
 export function signal(type=1) {
   native?.buzz(type)
@@ -71,6 +73,20 @@ export async function analyze(readPixels:()=>ImageData):Promise<Inspection>{
   foregroundOnly=true
   await new Promise(r=>setTimeout(r,0))
   return inspect(readPixels())
+}
+
+/** Every route uses the same pixel-only detector and image size bounds. */
+export async function inspectSection(input:HTMLCanvasElement,source:Source,pattern?:Style){
+  const section=shrink(input,920)
+  const scan=await analyze(()=>section.getContext('2d')!.getImageData(0,0,section.width,section.height))
+  if(!scan.ok)return scan
+  const timestamp=Date.now()
+  const entry:Entry={
+    id:String(timestamp)+'-'+Math.random().toString(36).slice(2,9),
+    image:section.toDataURL('image/jpeg',.94),thumb:shrink(section,174).toDataURL('image/jpeg',.83),
+    timestamp,source,pattern:source==='practice'?pattern:undefined,scan,name:'',decisions:{}
+  }
+  return {ok:true as const,entry}
 }
 
 let connection:Promise<IDBDatabase>|undefined
@@ -129,8 +145,12 @@ export async function loadImage(url:string) {
   return image
 }
 export function shrink(img:HTMLImageElement|HTMLCanvasElement,max:number) {
-  const k=Math.min(1,max/Math.max(img.width,img.height))
-  const c=canvas(img.width*k,img.height*k)
+  // Never use the CSS display size as the analysis size. The same source
+  // must supply the same pixels on a narrow screen or a wide display.
+  const w=img instanceof HTMLImageElement?img.naturalWidth:img.width
+  const h=img instanceof HTMLImageElement?img.naturalHeight:img.height
+  const k=Math.min(1,max/Math.max(w,h))
+  const c=canvas(w*k,h*k)
   const p=c.getContext('2d')!
   p.fillStyle='#fff';p.fillRect(0,0,c.width,c.height)
   p.imageSmoothingQuality='high'
