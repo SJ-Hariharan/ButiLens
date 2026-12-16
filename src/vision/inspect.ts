@@ -8,6 +8,7 @@ export interface Spot extends Vec {
   kind:Category
   // Relative to the median apparent ink energy, not a color calibration.
   relativeInk:number
+  aligned?:Vec
   difference:string
   similarity:number
 }
@@ -20,6 +21,8 @@ export interface Scan {
   stagger:Stagger
   spots:Spot[]
   reference:number
+  // Older, single-frame logbook entries have no stored median.
+  profile?:{tile:string;reverse:boolean;aspect:number}
   similarity:number
   ms:number
 }
@@ -63,10 +66,14 @@ export function inspect(photo:Photo):Inspection {
     if(kind!=='usual')changes++
     const quality=c.similarity-Math.abs(c.contrastRatio-1)*.3
     if(kind==='usual' && quality>best){best=quality;reference=i}
-    return {x:c.expected.x,y:c.expected.y,kind,difference:c.difference,
+    return {x:c.expected.x,y:c.expected.y,kind,difference:c.difference,aligned:c.center,
       relativeInk:Math.round(c.contrastRatio*100),similarity:c.similarity}
   })
   if(changes>Math.max(2,spots.length*.28))return {ok:false,reason:'uncertain'}
-  return {ok:true,width:photo.width,height:photo.height,u,v,stagger,spots,
+  const profile={
+    tile:btoa(String.fromCharCode(...Uint8Array.from(result.medianTile,v=>Math.round(clamp(v/1.25)*255)))),
+    reverse:result.reverse,aspect:Math.hypot(u.x,u.y)/Math.hypot(v.x,v.y)
+  }
+  return {ok:true,width:photo.width,height:photo.height,u,v,stagger,spots,profile,
     reference,similarity,ms:Math.max(1,Math.round(performance.now()-start))}
 }

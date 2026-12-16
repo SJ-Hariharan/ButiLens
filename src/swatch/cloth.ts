@@ -21,7 +21,8 @@ export const presets:Record<Style,Marks> = {
  * Original, deterministic practice textiles. Editing a print only affects
  * these pixels. No edit history, seed, row count or style reaches the worker.
  */
-export function paintCloth(p:CanvasRenderingContext2D,style:Style,marks:Marks,seed=3572) {
+export type BlockChange='left'|'right'|'crown'|'smear'|'none'
+export function paintCloth(p:CanvasRenderingContext2D,style:Style,marks:Marks,seed=3572,block:BlockChange='none') {
   const rand=random(seed), {primary,draw,ground}=swatches[style]
   const w=p.canvas.width, h=p.canvas.height, tw=w/side, th=h/side
   p.fillStyle=ground;p.fillRect(0,0,w,h)
@@ -38,7 +39,25 @@ export function paintCloth(p:CanvasRenderingContext2D,style:Style,marks:Marks,se
       p.lineTo(0,14);p.lineTo(-8,17);p.lineTo(-19,35);p.lineTo(-50,40)
       p.clip()
     }
-    if(change!=='missing')draw(p)
+    if(change!=='missing'){
+      draw(p)
+      // Simulate damage to the printing block itself, in motif coordinates.
+      // Every impression is affected, independent of local edits.
+      if(block!=='none'){
+        p.globalAlpha=1
+        p.fillStyle=block==='smear'?primary:ground
+        p.beginPath()
+        if(block==='left'||block==='right') {
+          if(block==='left')p.scale(-1,1)
+          p.moveTo(3,19);p.bezierCurveTo(1,24,7,33,14,32)
+          p.lineTo(36,29);p.lineTo(37,17);p.lineTo(24,19)
+          p.lineTo(16,18);p.lineTo(6,21);p.closePath()
+          if(block==='left')p.scale(-1,1)
+        }else if(block==='crown')p.ellipse(0,-34,7,11,0,0,Math.PI*2)
+        else p.ellipse(25,-16,9,13,.35,0,Math.PI*2)
+        p.fill()
+      }
+    }
     if(change==='extra'){
       p.fillStyle=primary
       p.beginPath();p.moveTo(-16,11)

@@ -1,0 +1,45 @@
+{
+  "firstSeed": 817000,
+  "pairs": 1000,
+  "holdout": true,
+  "geometrySha256": "13fdc31859170c0a48f3a8ea05b6cf8161594f64fa6dd566b9a37e726aba9bb4",
+  "modelSha256": "b1bec1535ab24733714b476a8a4032c3f4877ff8de982b269da8c294325523b6",
+  "counts": {
+    "stable": {
+      "pairs": 250,
+      "unreadable": 0,
+      "similar": 250,
+      "repeat": 0,
+      "correctDirection": 0,
+      "uncertain": 0,
+      "unrelated": 0
+    },
+    "loss": {
+      "pairs": 250,
+      "unreadable": 2,
+      "similar": 0,
+      "repeat": 246,
+      "correctDirection": 246,
+      "uncertain": 1,
+      "unrelated": 1
+    },
+    "gain": {
+      "pairs": 250,
+      "unreadable": 0,
+      "similar": 0,
+      "repeat": 246,
+      "correctDirection": 246,
+      "uncertain": 1,
+      "unrelated": 3
+    },
+    "other": {
+      "pairs": 250,
+      "unreadable": 2,
+      "similar": 0,
+      "repeat": 0,
+      "correctDirection": 0,
+      "uncertain": 12,
+      "unrelated": 236
+    }
+  }
+}

@@ -169,5 +169,5 @@ export function compare(f:Field,g:Grid) {
       similarity:a.similarity, contrastRatio:raw[i][1]/Math.max(mid[1],.01)
     }
   })
-  return { comparisons, typical:mid[3], typicalMass:stats(t).mass/SIZE }
+  return { comparisons, typical:mid[3], typicalMass:stats(t).mass/SIZE, medianTile:t }
 }

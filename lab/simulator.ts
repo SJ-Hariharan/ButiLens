@@ -98,18 +98,53 @@ function imprint(p:SKRSContext2D, stamp:ReturnType<typeof motif>, ink:string, la
   }
 }
 
-export function simulate(seed:number, howMany=2, holdout=false): Sim {
-  const r=random(Math.imul(seed,0x9e3779b1)>>>0)
+export type RollTreatment={exposureSeed:number;change:'stable'|'loss'|'gain'|'other'}
+function changeBlock(stamp:ReturnType<typeof motif>,seed:number,mode:'loss'|'gain',ink:string){
+  const ctx=stamp.getContext('2d')
+  const pixels=ctx.getImageData(0,0,120,120).data
+  const dice=random((seed^0x13c551)+4321)
+  // Place the same local patch on the physical stamp before compositing any
+  // impression. Choose an inked site for loss or a mostly empty one for gain.
+  const radius=14+5*dice()
+  let x=60,y=60,score=-Infinity
+  for(let j=0;j<40;j++){
+    const ang=dice()*Math.PI*2,r=18+18*dice()
+    const u=Math.round(60+Math.cos(ang)*r),v=Math.round(60+Math.sin(ang)*r)
+    let filled=0
+    for(let a=-16;a<=16;a+=2)for(let b=-16;b<=16;b+=2){
+      if(a*a+b*b>radius*radius)continue
+      if(pixels[4*((v+b)*120+u+a)+3]>120)filled++
+    }
+    const quality=(mode==='loss'?filled:-filled)+dice()*28
+    if(quality>score){x=u;y=v;score=quality}
+  }
+  ctx.save();ctx.resetTransform();ctx.beginPath()
+  ctx.ellipse(x,y,radius,radius*.88,dice()*Math.PI,0,Math.PI*2)
+  if(mode==='loss'){ctx.clip();ctx.clearRect(0,0,120,120)}
+  else{ctx.fillStyle=ink;ctx.fill()}
+  ctx.restore()
+}
+export function simulate(seed:number, howMany=2, holdout=false,paired?:RollTreatment): Sim {
+  let r=random(Math.imul(seed,0x9e3779b1)>>>0)
   const cols=4+Math.floor(r()*4), rows=4+Math.floor(r()*4)
   const dark=r()<.24, variant=holdout?4:Math.floor(r()*4)
   const stagger=r()<.32
   const color=dark?'#ecbe66':r()<.65?'#193958':'#953a31', base=dark?'#19304b':'#f1e7ca'
   const w=320+Math.floor(r()*130), h=Math.round(w*(.78+r()*.38))
-  const c=createCanvas(w,h), p=c.getContext('2d'), stamp=motif(r,variant,color,base)
+  const alt=paired?.change==='other'
+  const c=createCanvas(w,h), p=c.getContext('2d'), stamp=motif(r,alt?(variant+1)%4:variant,color,base)
+  let size=.9
+  if(paired){
+    if(paired.change==='loss'||paired.change==='gain')changeBlock(stamp,seed,paired.change,color)
+    size=.77+r()*.31
+    r=random(Math.imul(paired.exposureSeed,0x5347d72b)>>>0)
+  }
   const tw=w/cols, th=h/rows
   p.fillStyle=base;p.fillRect(0,0,w,h)
   const yaw=(r()-.5)*.29, sx=(r()-.5)*.068, sy=(r()-.5)*.056
-  const strength=.73+r()*.27, size=.77+r()*.31, jitter=.025+r()*.06
+  const strength=.73+r()*.27
+  if(!paired)size=.77+r()*.31
+  const jitter=.025+r()*.06
   const offsetX=(r()-.5)*.49, offsetY=(r()-.5)*.46
   const skew=(r()-.5)*.06
   const truth:Truth[]=[]

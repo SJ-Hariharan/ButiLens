@@ -1,0 +1,504 @@
+{
+  "cuts": {
+    "1925.677": [
+      [
+        370,
+        720,
+        620,
+        620
+      ],
+      [
+        2180,
+        2070,
+        620,
+        620
+      ]
+    ],
+    "1925.678": [
+      [
+        322,
+        333,
+        1160,
+        1130
+      ],
+      [
+        1510,
+        1268,
+        1200,
+        1130
+      ]
+    ],
+    "1929.76": [
+      [
+        294,
+        890,
+        415,
+        385
+      ],
+      [
+        819,
+        1995,
+        415,
+        385
+      ]
+    ],
+    "1952.191": [
+      [
+        390,
+        583,
+        490,
+        445
+      ],
+      [
+        791,
+        1990,
+        490,
+        445
+      ]
+    ],
+    "1952.192": [
+      [
+        381,
+        618,
+        940,
+        940
+      ],
+      [
+        1370,
+        1840,
+        940,
+        940
+      ]
+    ],
+    "1952.197": [
+      [
+        359,
+        337,
+        1000,
+        965
+      ],
+      [
+        1900,
+        370,
+        1000,
+        965
+      ]
+    ],
+    "1952.194": [
+      [
+        155,
+        435,
+        780,
+        780
+      ],
+      [
+        155,
+        1960,
+        780,
+        780
+      ]
+    ]
+  },
+  "same": [
+    {
+      "first": "1925.677",
+      "second": "1925.677",
+      "a": 52,
+      "b": 52,
+      "result": "similar",
+      "correlation": "0.9740"
+    },
+    {
+      "first": "1925.678",
+      "second": "1925.678",
+      "a": "few",
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1929.76",
+      "second": "1929.76",
+      "a": 59,
+      "b": 59,
+      "result": "similar",
+      "correlation": "0.9684"
+    },
+    {
+      "first": "1952.191",
+      "second": "1952.191",
+      "a": "pattern",
+      "b": 35,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.192",
+      "second": "1952.192",
+      "a": 33,
+      "b": 30,
+      "result": "similar",
+      "correlation": "0.9841"
+    },
+    {
+      "first": "1952.197",
+      "second": "1952.197",
+      "a": 53,
+      "b": 52,
+      "result": "uncertain",
+      "correlation": "0.8828"
+    },
+    {
+      "first": "1952.194",
+      "second": "1952.194",
+      "a": "pattern",
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    }
+  ],
+  "cross": {
+    "retake": 26,
+    "unrelated": 13,
+    "repeat": 1,
+    "uncertain": 2
+  },
+  "different": [
+    {
+      "first": "1925.677",
+      "second": "1925.678",
+      "a": 52,
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.677",
+      "second": "1929.76",
+      "a": 52,
+      "b": 59,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1925.677",
+      "second": "1952.191",
+      "a": 52,
+      "b": 35,
+      "result": "unrelated",
+      "correlation": "0.6220"
+    },
+    {
+      "first": "1925.677",
+      "second": "1952.192",
+      "a": 52,
+      "b": 30,
+      "result": "repeat",
+      "correlation": "0.7175"
+    },
+    {
+      "first": "1925.677",
+      "second": "1952.197",
+      "a": 52,
+      "b": 52,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1925.677",
+      "second": "1952.194",
+      "a": 52,
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.678",
+      "second": "1925.677",
+      "a": "few",
+      "b": 52,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.678",
+      "second": "1929.76",
+      "a": "few",
+      "b": 59,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.678",
+      "second": "1952.191",
+      "a": "few",
+      "b": 35,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.678",
+      "second": "1952.192",
+      "a": "few",
+      "b": 30,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.678",
+      "second": "1952.197",
+      "a": "few",
+      "b": 52,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1925.678",
+      "second": "1952.194",
+      "a": "few",
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1929.76",
+      "second": "1925.677",
+      "a": 59,
+      "b": 52,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1929.76",
+      "second": "1925.678",
+      "a": 59,
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1929.76",
+      "second": "1952.191",
+      "a": 59,
+      "b": 35,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1929.76",
+      "second": "1952.192",
+      "a": 59,
+      "b": 30,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1929.76",
+      "second": "1952.197",
+      "a": 59,
+      "b": 52,
+      "result": "uncertain",
+      "correlation": "0.6330"
+    },
+    {
+      "first": "1929.76",
+      "second": "1952.194",
+      "a": 59,
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.191",
+      "second": "1925.677",
+      "a": "pattern",
+      "b": 52,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.191",
+      "second": "1925.678",
+      "a": "pattern",
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.191",
+      "second": "1929.76",
+      "a": "pattern",
+      "b": 59,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.191",
+      "second": "1952.192",
+      "a": "pattern",
+      "b": 30,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.191",
+      "second": "1952.197",
+      "a": "pattern",
+      "b": 52,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.191",
+      "second": "1952.194",
+      "a": "pattern",
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.192",
+      "second": "1925.677",
+      "a": 33,
+      "b": 52,
+      "result": "unrelated",
+      "correlation": "0.3716"
+    },
+    {
+      "first": "1952.192",
+      "second": "1925.678",
+      "a": 33,
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.192",
+      "second": "1929.76",
+      "a": 33,
+      "b": 59,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1952.192",
+      "second": "1952.191",
+      "a": 33,
+      "b": 35,
+      "result": "unrelated",
+      "correlation": "0.5757"
+    },
+    {
+      "first": "1952.192",
+      "second": "1952.197",
+      "a": 33,
+      "b": 52,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1952.192",
+      "second": "1952.194",
+      "a": 33,
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.197",
+      "second": "1925.677",
+      "a": 53,
+      "b": 52,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1952.197",
+      "second": "1925.678",
+      "a": 53,
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.197",
+      "second": "1929.76",
+      "a": 53,
+      "b": 59,
+      "result": "uncertain",
+      "correlation": "0.7300"
+    },
+    {
+      "first": "1952.197",
+      "second": "1952.191",
+      "a": 53,
+      "b": 35,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1952.197",
+      "second": "1952.192",
+      "a": 53,
+      "b": 30,
+      "result": "unrelated",
+      "correlation": "0.0000"
+    },
+    {
+      "first": "1952.197",
+      "second": "1952.194",
+      "a": 53,
+      "b": "uncertain",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.194",
+      "second": "1925.677",
+      "a": "pattern",
+      "b": 52,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.194",
+      "second": "1925.678",
+      "a": "pattern",
+      "b": "few",
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.194",
+      "second": "1929.76",
+      "a": "pattern",
+      "b": 59,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.194",
+      "second": "1952.191",
+      "a": "pattern",
+      "b": 35,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.194",
+      "second": "1952.192",
+      "a": "pattern",
+      "b": 30,
+      "result": "retake",
+      "correlation": ""
+    },
+    {
+      "first": "1952.194",
+      "second": "1952.197",
+      "a": "pattern",
+      "b": 52,
+      "result": "retake",
+      "correlation": ""
+    }
+  ]
+}

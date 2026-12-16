@@ -1,6 +1,6 @@
 {
   "name": "butilens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A pocket print check for hand block printers.",
@@ -14,6 +14,8 @@
     "evaluate": "node --import tsx lab/evaluate.ts",
     "transfer": "node --import tsx lab/transfer.ts",
     "challenge": "node --import tsx lab/challenge.ts",
+    "paired": "node --import tsx lab/paired.ts",
+    "panel-photos": "node --import tsx lab/panel-pairs.ts",
     "rehearse": "node scripts/rehearse.mjs",
     "bench": "node scripts/bench.mjs",
     "verify:evidence": "node scripts/verify-evidence.mjs",

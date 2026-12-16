@@ -9,6 +9,7 @@ export type Extraction = Failure | {
   ok:true
   grid:Grid
   comparisons:Comparison[]
+  medianTile:Float32Array
   similarity:number
   reverse:boolean
 }
@@ -46,5 +47,5 @@ export function extract(photo:Photo):Extraction {
   // If too many observations disagree, the reference itself may be wrong.
   if(typical<.61 || typicalMass<.028 || typicalMass>.68 || weak>Math.max(2,comparisons.length*.18))
     return {ok:false,reason:'uncertain'}
-  return {ok:true,grid,comparisons,similarity:typical,reverse}
+  return {ok:true,grid,comparisons,similarity:typical,reverse,medianTile:evidence.medianTile}
 }
