@@ -330,7 +330,7 @@ seed,treatment,cameraEffects,frameA,frameB,outcome,direction,support,positions,c
 817328,stable,false,ok,ok,similar,,0,31,0.98338
 817329,loss,false,ok,ok,repeat,loss,18,18,0.89418
 817330,gain,false,ok,ok,repeat,gain,10,10,0.70041
-817331,other,false,ok,ok,uncertain,,0,17,0.78488
+817331,other,false,ok,ok,unrelated,,0,17,0.78488
 817332,stable,true,ok,ok,similar,,0,11,0.96381
 817333,loss,true,ok,ok,repeat,loss,35,35,0.88629
 817334,gain,true,ok,ok,repeat,gain,15,15,0.75842
@@ -590,7 +590,7 @@ seed,treatment,cameraEffects,frameA,frameB,outcome,direction,support,positions,c
 817588,stable,true,ok,ok,similar,,0,29,0.98195
 817589,loss,true,ok,ok,repeat,loss,14,14,0.87422
 817590,gain,true,ok,ok,repeat,gain,24,24,0.69296
-817591,other,true,ok,ok,uncertain,,0,16,0.77320
+817591,other,true,ok,ok,unrelated,,0,16,0.77320
 817592,stable,false,ok,ok,similar,,0,27,0.98924
 817593,loss,false,ok,ok,repeat,loss,18,18,0.87094
 817594,gain,false,ok,ok,repeat,gain,12,12,0.82382

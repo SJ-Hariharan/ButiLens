@@ -132,10 +132,12 @@ export function compareRoll(approved:Profile,current:Scan):Comparison{
   // whole-tile correlation while disagreeing across many petals.
   const excluded=new Set(best?.ids||[])
   let disagreement=0,ink=0,inside=0,outside=0
+  let aa=0,bb=0,ab=0,ma=0,mb=0,n=0
   for(let i=0;i<Size;i++){
     const sq=(ref[i]-b[i])**2
     if(excluded.has(i)){inside+=sq;continue}
     outside+=sq
+    aa+=ref[i]**2;bb+=b[i]**2;ab+=ref[i]*b[i];ma+=ref[i];mb+=b[i];n++
     if(Math.max(ref[i],b[i])>.20)ink++
     if(Math.abs(ref[i]-b[i])>.22)disagreement++
   }
@@ -143,9 +145,14 @@ export function compareRoll(approved:Profile,current:Scan):Comparison{
   if(ink<20||spread>.25||excluded.size>80)return fail('shape',correlation)
   const ambiguous=correlation<.92||spread>.15
   if(best&&best.ids.length>=5&&best.score>=1.42){
+    // Weakly printed areas may disagree almost everywhere but never reach
+    // an absolute difference threshold. Check the structure outside the
+    // proposed patch with a second, contrast-independent correlation.
+    const rest=(ab-ma*mb/n)/Math.sqrt(Math.max(1e-10,(aa-ma*ma/n)*(bb-mb*mb/n)))
+    if(rest<.85)return fail('shape',correlation)
     // Diffuse disagreement is more consistent with blur or a poor fit
     // than one broken edge. Ask for another photograph in that case.
-    if(spread>.15||inside<.34*(inside+outside)||best.score<1.72)
+    if(rest<.89||spread>.15||inside<.34*(inside+outside)||best.score<1.72)
       return {...common,state:'uncertain',reason:'agreement',support:0}
     // Reconstruct each aligned motif from its signed residual. A single local
     // blot cannot stand in for evidence across the entire panel.

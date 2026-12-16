@@ -62,6 +62,27 @@ function motif(r:Dice,kind:number,ink:string,base:string) {
     }
     line(-28,25,21,-30,2+r()*5)
     line(-26,-22,35,25,2+r()*5)
+  } else if(kind===5) {
+    // Test-only asymmetric mango with a curved spine, veins and spots.
+    p.lineWidth=4+r()*3
+    p.beginPath();p.moveTo(-25,25);p.bezierCurveTo(-49,-8,-6,-3,8,-41)
+    p.bezierCurveTo(44,-7,36,38,1,39);p.bezierCurveTo(-9,41,-20,36,-25,25);p.stroke()
+    p.lineWidth=3.5;p.beginPath();p.moveTo(-21,24);p.bezierCurveTo(0,21,8,4,10,-21);p.stroke()
+    for(let i=0;i<4;i++){
+      spot(-15+i*6,12-i*8,fat*.44,3.1,-.18,ink)
+      spot(1+i*6,27-i*9,fat*.6,3.5,.44,ink)
+    }
+    spot(-29,-27,8,fat,-.64,ink);spot(-14,-34,5,9,.43,ink)
+  } else if(kind===6) {
+    // Test-only angular blossom inside a broken diamond.
+    for(let i=0;i<4;i++){
+      line(-34,-8,-5,-40,3+r()*4)
+      line(0,-28,-10,-12,4);line(-10,-12,1,-4,4)
+      line(1,-4,9,-12,4);line(9,-12,0,-28,4)
+      spot(-27,-31,fat*.48,5,0,ink)
+      p.rotate(Math.PI/2)
+    }
+    spot(0,0,7,7,0,ink)
   } else {
     // A distinct curved motif family reserved for evaluation.
     const l=3+r()*4
@@ -98,14 +119,14 @@ function imprint(p:SKRSContext2D, stamp:ReturnType<typeof motif>, ink:string, la
   }
 }
 
-export type RollTreatment={exposureSeed:number;change:'stable'|'loss'|'gain'|'other'}
-function changeBlock(stamp:ReturnType<typeof motif>,seed:number,mode:'loss'|'gain',ink:string){
+export type RollTreatment={exposureSeed:number;change:'stable'|'loss'|'gain'|'other';motif?:5|6;tiny?:boolean}
+function changeBlock(stamp:ReturnType<typeof motif>,seed:number,mode:'loss'|'gain',ink:string,tiny=false){
   const ctx=stamp.getContext('2d')
   const pixels=ctx.getImageData(0,0,120,120).data
   const dice=random((seed^0x13c551)+4321)
   // Place the same local patch on the physical stamp before compositing any
   // impression. Choose an inked site for loss or a mostly empty one for gain.
-  const radius=14+5*dice()
+  const radius=tiny?6+4*dice():14+5*dice()
   let x=60,y=60,score=-Infinity
   for(let j=0;j<40;j++){
     const ang=dice()*Math.PI*2,r=18+18*dice()
@@ -127,15 +148,16 @@ function changeBlock(stamp:ReturnType<typeof motif>,seed:number,mode:'loss'|'gai
 export function simulate(seed:number, howMany=2, holdout=false,paired?:RollTreatment): Sim {
   let r=random(Math.imul(seed,0x9e3779b1)>>>0)
   const cols=4+Math.floor(r()*4), rows=4+Math.floor(r()*4)
-  const dark=r()<.24, variant=holdout?4:Math.floor(r()*4)
+  const dark=r()<.24, variant=paired?.motif??(holdout?4:Math.floor(r()*4))
   const stagger=r()<.32
   const color=dark?'#ecbe66':r()<.65?'#193958':'#953a31', base=dark?'#19304b':'#f1e7ca'
   const w=320+Math.floor(r()*130), h=Math.round(w*(.78+r()*.38))
   const alt=paired?.change==='other'
-  const c=createCanvas(w,h), p=c.getContext('2d'), stamp=motif(r,alt?(variant+1)%4:variant,color,base)
+  const other=paired?.motif===undefined?(variant+1)%4:Math.floor(seed/7)%5
+  const c=createCanvas(w,h), p=c.getContext('2d'), stamp=motif(r,alt?other:variant,color,base)
   let size=.9
   if(paired){
-    if(paired.change==='loss'||paired.change==='gain')changeBlock(stamp,seed,paired.change,color)
+    if(paired.change==='loss'||paired.change==='gain')changeBlock(stamp,seed,paired.change,color,paired.tiny)
     size=.77+r()*.31
     r=random(Math.imul(paired.exposureSeed,0x5347d72b)>>>0)
   }

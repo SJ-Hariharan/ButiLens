@@ -159,9 +159,7 @@
   ],
   "cross": {
     "retake": 26,
-    "unrelated": 13,
-    "repeat": 1,
-    "uncertain": 2
+    "unrelated": 16
   },
   "different": [
     {
@@ -193,7 +191,7 @@
       "second": "1952.192",
       "a": 52,
       "b": 30,
-      "result": "repeat",
+      "result": "unrelated",
       "correlation": "0.7175"
     },
     {
@@ -297,7 +295,7 @@
       "second": "1952.197",
       "a": 59,
       "b": 52,
-      "result": "uncertain",
+      "result": "unrelated",
       "correlation": "0.6330"
     },
     {
@@ -425,7 +423,7 @@
       "second": "1929.76",
       "a": 53,
       "b": 59,
-      "result": "uncertain",
+      "result": "unrelated",
       "correlation": "0.7300"
     },
     {
