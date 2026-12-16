@@ -1,0 +1,77 @@
+{
+  "first": 1261280,
+  "designs": 400,
+  "total": 2800,
+  "counts": {
+    "stable": {
+      "pairs": 400,
+      "retake": 4,
+      "similar": 396,
+      "repeat": 0,
+      "loss": 0,
+      "gain": 0,
+      "uncertain": 0,
+      "unrelated": 0
+    },
+    "isolated": {
+      "pairs": 400,
+      "retake": 2,
+      "similar": 398,
+      "repeat": 0,
+      "loss": 0,
+      "gain": 0,
+      "uncertain": 0,
+      "unrelated": 0
+    },
+    "loss": {
+      "pairs": 400,
+      "retake": 2,
+      "similar": 5,
+      "repeat": 389,
+      "loss": 389,
+      "gain": 0,
+      "uncertain": 4,
+      "unrelated": 0
+    },
+    "gain": {
+      "pairs": 400,
+      "retake": 3,
+      "similar": 0,
+      "repeat": 395,
+      "loss": 0,
+      "gain": 395,
+      "uncertain": 2,
+      "unrelated": 0
+    },
+    "smallLoss": {
+      "pairs": 400,
+      "retake": 3,
+      "similar": 73,
+      "repeat": 321,
+      "loss": 320,
+      "gain": 1,
+      "uncertain": 3,
+      "unrelated": 0
+    },
+    "smallGain": {
+      "pairs": 400,
+      "retake": 2,
+      "similar": 18,
+      "repeat": 378,
+      "loss": 0,
+      "gain": 378,
+      "uncertain": 2,
+      "unrelated": 0
+    },
+    "other": {
+      "pairs": 400,
+      "retake": 8,
+      "similar": 0,
+      "repeat": 1,
+      "loss": 1,
+      "gain": 0,
+      "uncertain": 47,
+      "unrelated": 344
+    }
+  }
+}

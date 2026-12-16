@@ -46,21 +46,21 @@
     "smallLoss": {
       "pairs": 250,
       "retake": 3,
-      "similar": 163,
-      "repeat": 48,
-      "loss": 48,
+      "similar": 20,
+      "repeat": 226,
+      "loss": 226,
       "gain": 0,
-      "uncertain": 36,
+      "uncertain": 1,
       "unrelated": 0
     },
     "smallGain": {
       "pairs": 250,
       "retake": 3,
-      "similar": 39,
-      "repeat": 182,
+      "similar": 13,
+      "repeat": 232,
       "loss": 0,
-      "gain": 182,
-      "uncertain": 26,
+      "gain": 232,
+      "uncertain": 2,
       "unrelated": 0
     },
     "other": {

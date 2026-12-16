@@ -22,6 +22,7 @@ export interface Comparison {
   count:number
   support:number
   direction?:'loss'|'gain'
+  fine?:boolean
   // One byte per aligned location in the CURRENT impression. 0 = unmarked.
   mask?:string
   approved?:string
@@ -113,6 +114,49 @@ function regions(reference:Float32Array,current:Float32Array){
   }
   return groups.sort((a,b)=>b.score-a.score)
 }
+// A fine missing line can be too small for the connected-region test.
+// Search the signed residual with a 3x3 binomial filter. A single compact
+// peak has to dominate other parts of the motif and survive a stricter
+// per-impression vote. This pass runs only for close shape matches.
+function fineDetail(a:Float32Array,b:Float32Array,frame:Scan){
+  const delta=b.map((v,i)=>v-a[i]),smooth=new Float32Array(Size)
+  let energy=0,peak=0,index=0
+  for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){
+    const i=y*N+x
+    let sum=0
+    for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++)
+      sum+=delta[i+v*N+u]*(2-Math.abs(u))*(2-Math.abs(v))
+    const score=Math.abs(sum)/16
+    smooth[i]=score;energy+=delta[i]**2
+    if(score>peak){index=i;peak=score}
+  }
+  if(peak<.16)return
+  const cx=index%N,cy=index/N|0
+  for(let i=0;i<Size;i++){
+    const distance=(i%N-cx)**2+((i/N|0)-cy)**2
+    if(distance>12.25&&smooth[i]*1.95>=peak)return
+  }
+  const sign=Math.sign(delta[index]),ids:number[]=[]
+  let power=0,mass=0
+  for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){
+    const i=index+v*N+u
+    if(sign*delta[i]<=Math.max(.11,peak*.37))continue
+    ids.push(i);power+=delta[i]**2;mass+=sign*delta[i]
+  }
+  if(ids.length<3||power<energy*.24||mass<.9)return
+  let support=0
+  for(const spot of frame.spots){
+    const offsets=atob(spot.difference)
+    let amount=0
+    for(const i of ids)amount+=sign*(delta[i]+(offsets.charCodeAt(i)-128)/127)
+    if(amount>.58*mass)support++
+  }
+  if(support<=.8*frame.spots.length)return
+  const weights=new Uint8Array(Size)
+  for(const i of ids)weights[i]=Math.round(255*clamp(Math.abs(delta[i])*2))
+  const direction=sign===1?'gain' as const:'loss' as const
+  return {direction,support,mask:btoa(String.fromCharCode(...weights)),fine:true}
+}
 export function compareRoll(approved:Profile,current:Scan):Comparison{
   const count=current.spots.length
   const fail=(reason:Comparison['reason'],correlation=0):Comparison=>({state:'unrelated',reason,correlation,support:0,count})
@@ -144,6 +188,10 @@ export function compareRoll(approved:Profile,current:Scan):Comparison{
   const spread=disagreement/Math.max(1,ink)
   if(ink<20||spread>.25||excluded.size>80)return fail('shape',correlation)
   const ambiguous=correlation<.92||spread>.15
+  if(!ambiguous&&(!best||best.ids.length<5||best.score<1.72||inside<.34*(inside+outside))){
+    const detail=fineDetail(ref,b,current)
+    if(detail)return {...common,...detail,state:'repeat'}
+  }
   if(best&&best.ids.length>=5&&best.score>=1.42){
     // Weakly printed areas may disagree almost everywhere but never reach
     // an absolute difference threshold. Check the structure outside the

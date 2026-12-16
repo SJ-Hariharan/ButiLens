@@ -15,7 +15,7 @@ type Trial=typeof cases[number]
 const counters=()=>({pairs:0,retake:0,similar:0,repeat:0,loss:0,gain:0,uncertain:0,unrelated:0})
 const counts=Object.fromEntries(cases.map(a=>[a,counters()]))
 const lines=['seed,family,turn,condition,reference,current,result,direction,support,positions,localFlags']
-const first=947300,designs=250
+const first=Number(process.argv[2]||947300),designs=Number(process.argv[3]||250)
 async function frame(seed:number,trial:Trial,base:boolean,turn:number){
   const change=trial==='isolated'?'stable':trial==='smallLoss'?'loss':trial==='smallGain'?'gain':trial
   const pair:RollTreatment={change,motif:seed%2?5:6,tiny:trial.startsWith('small'),exposureSeed:seed*2+Number(base)}
