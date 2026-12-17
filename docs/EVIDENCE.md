@@ -2,6 +2,8 @@
 
 Use these numbers to discuss an early technical experiment. The prototype has no labelled workshop test set, physical iQOO 16 benchmark, field interviews or measured business outcome. A person must inspect the material. Even a correct localization does not show that a craftsperson considers the difference a defect.
 
+This page covers the single-photo inspection. For the two-section comparison, including the 2,800 paired trials and seven archival textiles, see [Round 2](ROUND-2.md).
+
 ## Frozen simulator test
 
 The 1,000 new frames used seeds 519000–519999 after classifier training and geometry changes. Each case has zero, one or two inserted changes. There are 200 controls with no inserted change, 100 per group. The generator reserves a curved motif family for evaluation and shares rendering code with training.
