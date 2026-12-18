@@ -78,6 +78,14 @@ Use `BUTI_BROWSER` to point to an installed compatible Chromium executable if ne
 
 The Android APK embeds the exact browser application as a local asset. To confirm this from the project root, run `unzip -p dist/ButiLens.apk assets/index.html | cmp - dist/index.html`. Read [model details and measurements](docs/EVIDENCE.md), [release checks](docs/BUILD-LOG.md), [photo sources](lab/fixtures/README.md), [additional alignment tests](lab/challenge/README.md) and [credits](docs/CREDITS.md).
 
+### Round 2 demo materials
+
+[Pitch deck](https://butilens.futuresardine8.chatgpt.site/round2/pitch.pdf) · [94-second Android demo](https://butilens.futuresardine8.chatgpt.site/round2/demo.mp4) · [Camera test sheets](https://butilens.futuresardine8.chatgpt.site/round2/sheets.pdf) · [Example report](https://butilens.futuresardine8.chatgpt.site/round2/report.pdf)
+
+To exercise the photo picker, print the six camera sheets or display them on another device. On the app home screen choose **Compare a roll**, enter a name and crop to the square on sheet A. Inspect it and approve the reference. Choose **Next panel** for B. Try C through F to check the isolated skip, the intact control, excess ink and a different motif. If the print grid cannot be found, adjust the light, the angle or the crop. Printed paper and real cloth can behave differently.
+
+The working prototype builds from this repository alone. The judge page uses the separately published presentation files and recording. For a rebuild, run `npm run build`. To regenerate the actual print crops, use `node scripts/pitch-samples.mjs` with Chromium installed. Put the presentation and demo files from the entry kit under `output/pdf` and `output/round2` as listed in `scripts/round2.mjs`. Run `node scripts/round2.mjs`. Serve `sites/butilens/dist` locally and visit `/round2/`. The script leaves the earlier pitch and demo untouched.
+
 ### Rebuild the idea-round pitch locally
 
 Packaging the pitch additionally needs FFmpeg and the reviewed PDF, MP4 and transcript. If working from the source ZIP, copy `output/pdf/ButiLens-pitch.pdf` and the two files in `output/demo` from the entry kit into those paths under this project. Run `npm run build` and `npm run pitch`. Serve only `sites/butilens/dist` to preview it. The script builds an allowlist of hosted assets. To reproduce the original Round 1 demo exactly, build revision `c621cea` in a separate checkout.

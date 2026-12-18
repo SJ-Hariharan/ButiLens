@@ -4,7 +4,7 @@
 
 OpenAI Codex generated the concept and track recommendation, wrote and ran the source code, produced test cases and draft submission text, and prepared the presentation and walkthrough. The team must review everything it submits and describe its own contributions accurately. The executable classifier was trained locally on generated examples. The app has no hosted AI service dependency.
 
-The [cover image](../design/printing-block.png) was created in the built-in OpenAI ImageGen tool using [this prompt](../design/printing-block.prompt.txt). It is an illustration. It depicts no real workshop participation. The practice samples, icon and rosette are original drawings generated from code. The video is a captioned screen capture of an Android emulator with synthetic input. All public photos of historical fabric have separate source credits. No organiser or museum endorsement is implied.
+The [cover image](../design/printing-block.png) was created in the built-in OpenAI ImageGen tool using [this prompt](../design/printing-block.prompt.txt). It is an illustration. It depicts no real workshop participation. The practice samples, icon and rosette are original drawings generated from code. The video is a captioned screen capture of an Android emulator with synthetic input. The Round 2 walkthrough uses an original synthesized instrumental track. It shortens waiting times and labels the emulator and synthetic inputs. All public photos of historical fabric have separate source credits. No organiser or museum endorsement is implied.
 
 ## Problem and prior art
 
